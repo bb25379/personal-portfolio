@@ -211,6 +211,19 @@
         "ko": "2025/12 · 우수상",
         "es": "2025/12 · Premio de Mérito"
       }
+    },
+    {
+      "title": {
+        "zh-TW": "新增食品工廠小遊戲",
+        "zh-CN": "新增食品工厂小游戏",
+        "en": "Added a \"Food Factory\" mini-game",
+        "ja": "食品工場ミニゲームを追加",
+        "ko": "식품 공장 미니게임 추가",
+        "es": "Se añadió el minijuego de la fábrica de alimentos"
+      },
+      "meta": {
+        "zh-TW": "2026/12/10"
+      }
     }
   ],
   "footer": {

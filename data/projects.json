@@ -116,6 +116,48 @@
     "newTab": true
   },
   {
+    "id": "p-mxijg18w",
+    "visible": true,
+    "image": "assets/img/projects/p-mxijg18w-mxijs2yl9m3.webp",
+    "icon": "✨",
+    "thumbLabel": "",
+    "badge": {
+      "zh-TW": "互動遊戲",
+      "es": "Juegos interactivos",
+      "ko": "인터랙티브 게임",
+      "ja": "インタラクティブゲーム",
+      "en": "Interactive Games",
+      "zh-CN": "互动游戏"
+    },
+    "title": {
+      "zh-TW": "食品工廠遊戲",
+      "en": "Food Factory Game",
+      "zh-CN": "食品工厂游戏",
+      "ja": "食品工場ゲーム",
+      "ko": "푸드 팩토리 게임",
+      "es": "Juego de la fábrica de alimentos"
+    },
+    "desc": {
+      "zh-TW": "將我在食品工廠時的經驗，做成的「食品工廠體驗遊戲」，可以直接入職來體驗一下食品工廠的工作內容～",
+      "zh-CN": "将我在食品工厂时的经验，做成的“食品工厂体验游戏”，可以直接入职来体验一下食品工厂的工作内容～",
+      "en": "A \"Food Factory Experience Game\" based on my own time working at a food factory—jump straight into the job and get a taste of what the daily work is really like!",
+      "ja": "私が食品工場で働いていた頃の経験をもとに作った「食品工場体験ゲーム」です。そのまま入社して、食品工場の仕事内容をちょっと体験してみてください〜",
+      "ko": "제가 식품 공장에서 일했던 경험을 바탕으로 만든 '식품 공장 체험 게임'입니다. 바로 입사해서 식품 공장의 업무를 한번 체험해 보세요~",
+      "es": "Un «juego de simulación de fábrica de alimentos» basado en mi propia experiencia trabajando en una. ¡Únete al equipo y prueba de primera mano cómo es el trabajo allí!"
+    },
+    "meta": {
+      "zh-TW": "web game・食品工廠遊戲",
+      "zh-CN": "web game・食品工厂游戏",
+      "en": "web game・Food Factory Game",
+      "ja": "web game・食品工場ゲーム",
+      "ko": "web game・푸드 팩토리 게임",
+      "es": "web game・Juego de la fábrica de alimentos"
+    },
+    "link": "https://food-factory.duckyit.com/",
+    "linkLabel": "play",
+    "newTab": true
+  },
+  {
     "id": "other",
     "visible": true,
     "image": "",
