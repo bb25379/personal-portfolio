@@ -87,6 +87,24 @@
   "experience": [
     {
       "role": {
+        "zh-TW": "總監",
+        "zh-CN": "总监",
+        "en": "Director",
+        "ja": "部長",
+        "ko": "이사",
+        "es": "Director"
+      },
+      "place": {
+        "zh-TW": "職享科技服務有限公司 · 2025 – 至今",
+        "zh-CN": "iShare Technology Service Co., Ltd · 2025 – 至今",
+        "en": "iShare Technology Service Co., Ltd · 2025 – Present",
+        "ja": "iShare Technology Service Co., Ltd · 2025 – 現在",
+        "ko": "iShare Technology Service Co., Ltd · 2025 – 현재",
+        "es": "iShare Technology Service Co., Ltd · 2025 – Actualidad"
+      }
+    },
+    {
+      "role": {
         "zh-TW": "專案經理",
         "zh-CN": "项目经理",
         "en": "Project Manager",
