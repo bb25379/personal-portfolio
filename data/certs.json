@@ -1,0 +1,50 @@
+[
+  {
+    "id": "aws-saa",
+    "visible": true,
+    "icon": "🏅",
+    "name": "AWS Certified Solutions Architect",
+    "period": "2024-2027",
+    "link": ""
+  },
+  {
+    "id": "gcp-pca",
+    "visible": true,
+    "icon": "🏅",
+    "name": "Professional Cloud Architect Certification",
+    "period": "2024-2027",
+    "link": ""
+  },
+  {
+    "id": "cka",
+    "visible": true,
+    "icon": "🏅",
+    "name": "CKA: Certified Kubernetes Administrator",
+    "period": "2024-2026",
+    "link": ""
+  },
+  {
+    "id": "aws-ans",
+    "visible": true,
+    "icon": "🏅",
+    "name": "AWS Certified Advanced Networking – Specialty",
+    "period": "2025-2028",
+    "link": ""
+  },
+  {
+    "id": "csm",
+    "visible": true,
+    "icon": "🏅",
+    "name": "Certified ScrumMaster (CSM)",
+    "period": "2025-2027",
+    "link": ""
+  },
+  {
+    "id": "pmp",
+    "visible": true,
+    "icon": "🏅",
+    "name": "Project Management Professional (PMP)",
+    "period": "2026-2029",
+    "link": ""
+  }
+]

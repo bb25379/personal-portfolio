@@ -1,0 +1,224 @@
+{
+  "logo": "D",
+  "logoSub": "Ducky Huang",
+  "photo": "assets/img/profile/photo.webp",
+  "nameMain": "Huang",
+  "nameAccent": "Ducky",
+  "heroTitle": {
+    "zh-TW": "雲端架構 & 專案管理 · 台灣",
+    "zh-CN": "云端架构 & 项目管理 · 台湾",
+    "en": "Cloud Architecture & Project Management · Taiwan",
+    "ja": "クラウドアーキテクチャ & プロジェクト管理 · 台湾",
+    "ko": "클라우드 아키텍처 & 프로젝트 관리 · 대만",
+    "es": "Arquitectura Cloud y Gestión de Proyectos · Taiwán"
+  },
+  "heroBio": {
+    "zh-TW": "熱愛技術與分享的雲端工程師/專案經理，專注於 Cloud、DevOps、專案管理等，對世界充滿好奇心，喜歡把複雜的概念轉化成有趣、實用的作品與工具。",
+    "zh-CN": "热爱技术与分享的云端工程师/项目经理，专注于 Cloud、DevOps、项目管理等，对世界充满好奇心，喜欢把复杂的概念转化成有趣、实用的作品与工具。",
+    "en": "A cloud engineer / project manager who loves technology and sharing knowledge, focusing on Cloud, DevOps and project management. Endlessly curious about the world, I enjoy turning complex concepts into fun, practical works and tools.",
+    "ja": "テクノロジーと知識の共有を愛するクラウドエンジニア／プロジェクトマネージャー。Cloud、DevOps、プロジェクト管理などを専門とし、世界への好奇心にあふれ、複雑な概念を楽しく実用的な作品やツールに変えることが好きです。",
+    "ko": "기술과 지식 공유를 사랑하는 클라우드 엔지니어/프로젝트 매니저입니다. Cloud, DevOps, 프로젝트 관리 등에 집중하며, 세상에 대한 호기심이 가득하고 복잡한 개념을 재미있고 실용적인 작품과 도구로 만드는 것을 좋아합니다.",
+    "es": "Ingeniero cloud y gestor de proyectos apasionado por la tecnología y por compartir conocimiento, centrado en Cloud, DevOps y gestión de proyectos. Con gran curiosidad por el mundo, me gusta convertir conceptos complejos en obras y herramientas divertidas y prácticas."
+  },
+  "tags": [
+    {
+      "text": {
+        "zh-TW": "雲端架構",
+        "zh-CN": "云端架构",
+        "en": "Cloud Architecture",
+        "ja": "クラウドアーキテクチャ",
+        "ko": "클라우드 아키텍처",
+        "es": "Arquitectura Cloud"
+      }
+    },
+    {
+      "text": {
+        "zh-TW": "CDN/DNS/Networking",
+        "zh-CN": "CDN/DNS/Networking",
+        "en": "CDN/DNS/Networking",
+        "ja": "CDN/DNS/Networking",
+        "ko": "CDN/DNS/Networking",
+        "es": "CDN/DNS/Networking"
+      }
+    },
+    {
+      "text": {
+        "zh-TW": "專案管理",
+        "zh-CN": "项目管理",
+        "en": "Project Management",
+        "ja": "プロジェクト管理",
+        "ko": "프로젝트 관리",
+        "es": "Gestión de Proyectos"
+      }
+    },
+    {
+      "text": {
+        "zh-TW": "iThome 鐵人賽得獎",
+        "zh-CN": "iThome 铁人赛获奖",
+        "en": "iThome Ironman Award",
+        "ja": "iThome アイアンマン受賞",
+        "ko": "iThome 철인대회 수상",
+        "es": "Premio iThome Ironman"
+      }
+    }
+  ],
+  "social": {
+    "email": "bb25379@yahoo.com.tw",
+    "linkedin": "https://www.linkedin.com/in/ducky-huang",
+    "github": "https://github.com/bb25379",
+    "ithome": "https://ithelp.ithome.com.tw/users/20172743/ironman/8243",
+    "ithomeProfile": "https://ithelp.ithome.com.tw/users/20172743"
+  },
+  "techSkills": [
+    "AWS",
+    "Google Cloud",
+    "Azure",
+    "Ali Cloud",
+    "Tencent Cloud",
+    "Huawei Cloud",
+    "Akamai",
+    "Imperva",
+    "Kubernetes",
+    "CI/CD",
+    "Shell Script",
+    "GitHub Actions",
+    "Scrum Master"
+  ],
+  "experience": [
+    {
+      "role": {
+        "zh-TW": "專案經理",
+        "zh-CN": "项目经理",
+        "en": "Project Manager",
+        "ja": "プロジェクトマネージャー",
+        "ko": "프로젝트 매니저",
+        "es": "Gestor de Proyectos"
+      },
+      "place": {
+        "zh-TW": "GAIA INFORMATION TECHNOLOGY · 2025 – 至今",
+        "zh-CN": "GAIA INFORMATION TECHNOLOGY · 2025 – 至今",
+        "en": "GAIA INFORMATION TECHNOLOGY · 2025 – Present",
+        "ja": "GAIA INFORMATION TECHNOLOGY · 2025 – 現在",
+        "ko": "GAIA INFORMATION TECHNOLOGY · 2025 – 현재",
+        "es": "GAIA INFORMATION TECHNOLOGY · 2025 – Actualidad"
+      }
+    },
+    {
+      "role": {
+        "zh-TW": "雲端工程師",
+        "zh-CN": "云端工程师",
+        "en": "Cloud Engineer",
+        "ja": "クラウドエンジニア",
+        "ko": "클라우드 엔지니어",
+        "es": "Ingeniero Cloud"
+      },
+      "place": {
+        "zh-TW": "GAIA INFORMATION TECHNOLOGY · 2023 – 2025"
+      }
+    },
+    {
+      "role": {
+        "zh-TW": "中階主管",
+        "zh-CN": "中阶主管",
+        "en": "Middle Management",
+        "ja": "中間管理職",
+        "ko": "중간 관리자",
+        "es": "Mando Intermedio"
+      },
+      "place": {
+        "zh-TW": "食品製造業 · 2017 – 2023",
+        "zh-CN": "食品制造业 · 2017 – 2023",
+        "en": "Food manufacturing industry · 2017 – 2023",
+        "ja": "食品製造業 · 2017 – 2023",
+        "ko": "식품 제조업 · 2017 – 2023",
+        "es": "Industria de fabricación de alimentos · 2017 – 2023"
+      }
+    }
+  ],
+  "multiSkills": [
+    "Web Design",
+    "Computer Hardware Maintenance",
+    "Lean Management",
+    "Digital Illustration",
+    "Car Maintenance",
+    "Motorcycle Maintenance",
+    "Professional Baking"
+  ],
+  "education": [
+    {
+      "school": {
+        "zh-TW": "國立臺灣海洋大學 · 食品科學系",
+        "zh-CN": "台湾海洋大学 · 食品科学系",
+        "en": "National Taiwan Ocean University · Dept. of Food Science",
+        "ja": "国立台湾海洋大学 · 食品科学科",
+        "ko": "국립 타이완 해양대학교 · 식품과학과",
+        "es": "Universidad Nacional Oceánica de Taiwán · Ciencia de los Alimentos"
+      },
+      "period": "2012-2016"
+    }
+  ],
+  "updates": [
+    {
+      "title": {
+        "zh-TW": "人生里程碑 PPT 系列發布",
+        "zh-CN": "人生里程碑 PPT 系列发布",
+        "en": "Launched Life Milestones PPT series",
+        "ja": "人生のマイルストーン PPT シリーズを公開",
+        "ko": "인생 마일스톤 PPT 시리즈 출시",
+        "es": "Lanzamiento de la serie PPT de Hitos de Vida"
+      },
+      "meta": {
+        "zh-TW": "2026/03 · 10 種 PPT 模板",
+        "zh-CN": "2026/03 · 10 种 PPT 模板",
+        "en": "2026/03 · 10 PPT templates",
+        "ja": "2026/03 · PPT テンプレート 10 種",
+        "ko": "2026/03 · PPT 템플릿 10종",
+        "es": "2026/03 · 10 plantillas PPT"
+      }
+    },
+    {
+      "title": {
+        "zh-TW": "SSL 業務大亨遊戲上線",
+        "zh-CN": "SSL 业务大亨游戏上线",
+        "en": "SSL Sales Tycoon game launched",
+        "ja": "SSL 営業大富豪ゲームを公開",
+        "ko": "SSL 영업 대부 게임 출시",
+        "es": "Juego SSL Magnate de Ventas publicado"
+      },
+      "meta": {
+        "zh-TW": "2026/02 · Side Project",
+        "zh-CN": "2026/02 · Side Project",
+        "en": "2026/02 · Side Project",
+        "ja": "2026/02 · サイドプロジェクト",
+        "ko": "2026/02 · 사이드 프로젝트",
+        "es": "2026/02 · Proyecto personal"
+      }
+    },
+    {
+      "title": {
+        "zh-TW": "iThome 鐵人賽得獎",
+        "zh-CN": "iThome 铁人赛获奖",
+        "en": "Won iThome Ironman award",
+        "ja": "iThome アイアンマンで受賞",
+        "ko": "iThome 철인대회 수상",
+        "es": "Premio en iThome Ironman"
+      },
+      "meta": {
+        "zh-TW": "2025/12 · 優選",
+        "zh-CN": "2025/12 · 优选",
+        "en": "2025/12 · Merit Award",
+        "ja": "2025/12 · 優秀賞",
+        "ko": "2025/12 · 우수상",
+        "es": "2025/12 · Premio de Mérito"
+      }
+    }
+  ],
+  "footer": {
+    "zh-TW": "© 2024 Ducky Huang · 用心打造",
+    "zh-CN": "© 2024 Ducky Huang · 用心打造",
+    "en": "© 2024 Ducky Huang · Built with care",
+    "ja": "© 2024 Ducky Huang · 心を込めて制作",
+    "ko": "© 2024 Ducky Huang · 정성껏 제작",
+    "es": "© 2024 Ducky Huang · Hecho con dedicación"
+  }
+}

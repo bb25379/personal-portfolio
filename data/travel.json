@@ -1,0 +1,50 @@
+[
+  {
+    "id": "trip-1",
+    "visible": true,
+    "image": "assets/img/travel/trip-1-cover.webp",
+    "icon": "✈️",
+    "thumbLabel": "Travel",
+    "badge": {
+      "zh-TW": "旅行足跡",
+      "zh-CN": "旅行足迹",
+      "en": "Footprints",
+      "ja": "旅行記",
+      "ko": "여행 발자취",
+      "es": "Huellas"
+    },
+    "title": {
+      "zh-TW": "旅遊分享 - 大阪&京都&奈良&神戶 5日",
+      "zh-CN": "旅游分享 - 大阪&京都&奈良&神户 5日游",
+      "en": "Travel Log – 5 Days in Osaka, Kyoto, Nara & Kobe",
+      "ja": "旅行記 – 大阪・京都・奈良・神戸 5日間の旅",
+      "ko": "여행 공유 – 오사카·교토·나라·고베 5일 여행",
+      "es": "Diarios de Viaje – 5 Días en Osaka, Kioto, Nara y Kobe"
+    },
+    "desc": {
+      "zh-TW": "旅程規劃分享，第一次去京都跟奈良，並且是盂蘭盆節期間呢～",
+      "zh-CN": "行程规划分享！第一次去京都和奈良，而且正好碰上了盂兰盆节呢～",
+      "en": "Itinerary & reflections! It was my very first time visiting Kyoto and Nara, and it happened to be right during the Obon festival season~",
+      "ja": "旅のスケジュールと思い出の記録！初めての京都と奈良で、ちょうどお盆休みの時期に行ってきました～",
+      "ko": "일정 및 후기 공유! 처음 가보는 교토와 나라였는데, 마침 오봉(盂蘭盆節) 명절 기간에 다녀왔네요~",
+      "es": "¡Compartiendo el itinerario y la experiencia! Fue mi primera vez en Kioto y Nara, y coincidió justo con el festival de Obon~"
+    },
+    "meta": {
+      "zh-TW": "Travel Log · 景點紀錄",
+      "zh-CN": "Travel Log · 景点纪录",
+      "en": "Travel Log · Memories",
+      "ja": "Travel Log · スポット記録",
+      "ko": "Travel Log · 명소 기록",
+      "es": "Travel Log · Recuerdos"
+    },
+    "link": "trip-1.html",
+    "linkLabel": "read",
+    "newTab": true,
+    "date": "",
+    "location": {
+      "zh-TW": "大阪・京都・奈良・神戶"
+    },
+    "body": {},
+    "gallery": []
+  }
+]

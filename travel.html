@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅遊分享｜Ducky Huang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#F8F6F1;--surface:#FFFFFF;--surface2:#F2EFE8;
+  --border:#E0D9CE;--ink:#1C1917;--ink2:#57534E;--ink3:#A8A29E;
+  --gold:#B8913A;--gold-pale:#F5EDD8;--gold-mid:#E8D5A8;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto;padding:1.4rem 1.6rem;}
+.back{color:var(--gold);text-decoration:none;font-size:14px;font-weight:500;}
+.back:hover{text-decoration:underline;}
+.lang-select{font-family:var(--sans);font-size:13px;padding:6px 10px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--ink);}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.6rem 4rem;}
+.cover{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:16px;border:1px solid var(--border);display:block;background:var(--surface2);}
+.badge{display:inline-block;font-size:11px;font-weight:500;color:var(--gold);background:var(--gold-pale);padding:3px 12px;border-radius:20px;border:1px solid var(--gold-mid);margin:1.8rem 0 .8rem;letter-spacing:.5px;}
+h1{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.2;margin-bottom:.6rem;}
+.meta{font-size:13.5px;color:var(--ink3);display:flex;gap:16px;flex-wrap:wrap;margin-bottom:1.8rem;}
+.body{font-size:16px;line-height:1.95;color:var(--ink2);font-weight:300;max-width:760px;}
+.body p{margin-bottom:1.1rem;}
+.open-link{display:inline-flex;align-items:center;gap:7px;margin-top:.6rem;font-size:14px;font-weight:500;color:var(--gold);text-decoration:none;padding:8px 20px;border:1px solid var(--gold-mid);border-radius:7px;background:var(--gold-pale);}
+.sec{display:flex;align-items:baseline;gap:16px;margin:3rem 0 1.4rem;}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:28px;}
+.sec .line{flex:1;height:1px;background:var(--border);}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.gallery figure{margin:0;}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;display:block;transition:transform .2s;}
+.gallery img:hover{transform:translateY(-2px);}
+.gallery figcaption{font-size:12.5px;color:var(--ink3);margin-top:6px;}
+.lb{position:fixed;inset:0;background:rgba(20,18,16,.92);display:none;align-items:center;justify-content:center;z-index:99;padding:2rem;}
+.lb.show{display:flex;}
+.lb img{max-width:100%;max-height:100%;border-radius:8px;}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:none;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;}
+.lb .x{top:18px;right:18px;} .lb .p{left:18px;top:50%;} .lb .n{right:18px;top:50%;}
+.empty{padding:5rem 0;text-align:center;color:var(--ink3);}
+@media (max-width:640px){h1{font-size:30px;}.cover{aspect-ratio:4/3;}.gallery{grid-template-columns:repeat(2,1fr);gap:8px;}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html#travel" id="back">← 回到首頁</a>
+  <select class="lang-select" id="langSelect" aria-label="Language">
+    <option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="en">English</option>
+    <option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option>
+  </select>
+</div>
+<div class="wrap" id="app"></div>
+<div class="lb" id="lb"><button class="x" aria-label="close">✕</button><button class="p" aria-label="prev">‹</button><img alt=""><button class="n" aria-label="next">›</button></div>
+
+<script>
+var LANGS=["zh-TW","zh-CN","en","ja","ko","es"], LANG="zh-TW", UI={}, ITEM=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function tr(v){if(v==null)return "";if(typeof v==="string")return v;return v[LANG]||v["zh-TW"]||"";}
+function ui(k){return (UI[LANG]||{})[k]||(UI["zh-TW"]||{})[k]||"";}
+function detect(){
+  var s;try{s=localStorage.getItem("ducky_lang");}catch(e){}
+  if(s&&LANGS.indexOf(s)>-1)return s;
+  var n=(navigator.language||"").toLowerCase();
+  if(n.indexOf("zh")===0)return /cn|hans|sg/.test(n)?"zh-CN":"zh-TW";
+  var m=["ja","ko","es","en"].filter(function(l){return n.indexOf(l)===0;})[0];
+  return m||"zh-TW";
+}
+var gal=[], gi=0, lb=document.getElementById("lb");
+function show(i){gi=(i+gal.length)%gal.length;lb.querySelector("img").src=gal[gi];lb.classList.add("show");}
+lb.querySelector(".x").onclick=function(){lb.classList.remove("show");};
+lb.querySelector(".p").onclick=function(e){e.stopPropagation();show(gi-1);};
+lb.querySelector(".n").onclick=function(e){e.stopPropagation();show(gi+1);};
+lb.onclick=function(e){if(e.target===lb)lb.classList.remove("show");};
+document.addEventListener("keydown",function(e){if(!lb.classList.contains("show"))return;if(e.key==="Escape")lb.classList.remove("show");if(e.key==="ArrowLeft")show(gi-1);if(e.key==="ArrowRight")show(gi+1);});
+
+function render(){
+  document.documentElement.lang=LANG;
+  document.getElementById("langSelect").value=LANG;
+  document.getElementById("back").textContent=ui("travel_back");
+  var app=document.getElementById("app");
+  if(!ITEM){app.innerHTML='<div class="empty">'+esc(ui("travel_not_found"))+'</div>';return;}
+  var it=ITEM, t=tr(it.title);
+  document.title=t+"｜Ducky Huang";
+  var paras=tr(it.body).split(/\n\s*\n|\r\n\s*\r\n/).filter(function(p){return p.trim();})
+    .map(function(p){return "<p>"+esc(p).replace(/\n/g,"<br>")+"</p>";}).join("");
+  gal=(it.gallery||[]).map(function(g){return g.src;});
+  var h="";
+  if(it.image)h+='<img class="cover" src="'+esc(it.image)+'" alt="'+esc(t)+'">';
+  if(tr(it.badge))h+='<span class="badge">'+esc(tr(it.badge))+'</span>';
+  else h+='<div style="height:1.8rem"></div>';
+  h+="<h1>"+esc(t)+"</h1>";
+  var meta=[];if(tr(it.location))meta.push("<span>📍 "+esc(tr(it.location))+"</span>");if(it.date)meta.push("<span>🗓 "+esc(it.date)+"</span>");
+  h+='<div class="meta">'+meta.join("")+"</div>";
+  h+='<div class="body">'+(paras||"<p>"+esc(tr(it.desc))+"</p>")+"</div>";
+  if(it.link)h+='<a class="open-link" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(ui("travel_open"))+' →</a>';
+  if(gal.length){
+    h+='<div class="sec"><h2>'+esc(ui("travel_gallery"))+'</h2><div class="line"></div></div><div class="gallery">'+
+      (it.gallery||[]).map(function(g,i){return '<figure><img src="'+esc(g.src)+'" loading="lazy" alt="'+esc(tr(g.caption))+'" data-i="'+i+'">'+(tr(g.caption)?"<figcaption>"+esc(tr(g.caption))+"</figcaption>":"")+"</figure>";}).join("")+"</div>";
+  }
+  app.innerHTML=h;
+  app.querySelectorAll(".gallery img").forEach(function(img){img.onclick=function(){show(+img.dataset.i);};});
+}
+document.getElementById("langSelect").onchange=function(){LANG=this.value;try{localStorage.setItem("ducky_lang",LANG);}catch(e){}render();};
+var id=new URLSearchParams(location.search).get("id");
+Promise.all(["ui","travel"].map(function(n){return fetch("data/"+n+".json",{cache:"no-cache"}).then(function(r){return r.json();});}))
+.then(function(r){UI=r[0];ITEM=(r[1]||[]).filter(function(x){return x.id===id&&x.visible!==false;})[0]||null;LANG=detect();render();})
+.catch(function(){LANG=detect();render();});
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "picmark",
+    "visible": true,
+    "image": "assets/img/tools/picmark-cover.jpg",
+    "icon": "🎯",
+    "thumbLabel": "PicMark",
+    "badge": {
+      "zh-TW": "實用工具",
+      "zh-CN": "实用工具",
+      "en": "Utility",
+      "ja": "便利ツール",
+      "ko": "유용한 도구",
+      "es": "Utilidad"
+    },
+    "title": {
+      "zh-TW": "PicMark 圖片快捷標記",
+      "zh-CN": "PicMark 图片快捷标记",
+      "en": "PicMark Image Annotator",
+      "ja": "PicMark 画像マーキング",
+      "ko": "PicMark 이미지 마킹",
+      "es": "PicMark Anotador de Imágenes"
+    },
+    "desc": {
+      "zh-TW": "純瀏覽器的圖片標記與標註工具，支援數字標記與文字標註，適合製作教學截圖、操作步驟說明或問題回報。免安裝、開啟即用，支援多國語言。",
+      "zh-CN": "纯浏览器的图片标记与标注工具，支持数字标记与文字标注，适合制作教学截图、操作步骤说明或问题反馈。免安装、打开即用，支持多国语言。",
+      "en": "A browser-based image marking and annotation tool supporting numbered markers and text labels. Great for tutorial screenshots, step-by-step guides or bug reports. No install needed, ready to use and multilingual.",
+      "ja": "ブラウザだけで使える画像マーキング＆注釈ツール。番号マーカーとテキスト注釈に対応し、チュートリアル用スクリーンショットや操作手順の説明、バグ報告に最適です。インストール不要、開いてすぐ使え、多言語対応。",
+      "ko": "브라우저만으로 사용하는 이미지 마킹·주석 도구로, 숫자 마커와 텍스트 주석을 지원합니다. 튜토리얼 스크린샷, 조작 단계 설명, 버그 리포트에 적합합니다. 설치 없이 바로 사용 가능하며 다국어를 지원합니다.",
+      "es": "Herramienta de marcado y anotación de imágenes basada en el navegador, con marcadores numerados y etiquetas de texto. Ideal para capturas de tutoriales, guías paso a paso o informes de errores. Sin instalación, lista para usar y multilingüe."
+    },
+    "meta": {
+      "zh-TW": "Web Tool · 標記 / 標註",
+      "zh-CN": "Web Tool · 标记 / 标注",
+      "en": "Web Tool · Mark / Annotate",
+      "ja": "Web Tool · マーク / 注釈",
+      "ko": "Web Tool · 마킹 / 주석",
+      "es": "Web Tool · Marcar / Anotar"
+    },
+    "link": "marker.html",
+    "linkLabel": "use",
+    "newTab": true
+  },
+  {
+    "id": "meeting",
+    "visible": true,
+    "image": "assets/img/tools/meeting-cover.webp",
+    "icon": "🗓",
+    "thumbLabel": "Meeting",
+    "badge": {
+      "zh-TW": "實用工具",
+      "zh-CN": "实用工具",
+      "en": "Utility",
+      "ja": "便利ツール",
+      "ko": "유용한 도구",
+      "es": "Utilidad"
+    },
+    "title": {
+      "zh-TW": "會議時段預約系統",
+      "zh-CN": "会议时段预约系统",
+      "en": "Meeting Time Finder",
+      "ja": "会議日程調整ツール",
+      "ko": "회의 시간 조정 도구",
+      "es": "Buscador de Horarios de Reunión"
+    },
+    "desc": {
+      "zh-TW": "找出多人都有空的開會時間。主辦人開一場調查並拿到 32 碼代碼，參與者點格子選有空的時段，系統即時算出交集、列出誰還沒填，並一鍵建立 Google 日曆邀請。這裡是公開展示版，資料只存在你的瀏覽器裡。",
+      "zh-CN": "找出多人都有空的开会时间。主办人开一场调查并拿到 32 码代码，参与者点格子选有空的时段，系统实时算出交集、列出谁还没填，并一键创建 Google 日历邀请。这里是公开演示版，数据只存在你的浏览器里。",
+      "en": "Find a slot that actually works for everyone. The organiser opens a poll and gets a 32-character code; participants click cells to mark when they are free, and the tool works out the overlap, shows who has not replied yet, and builds a Google Calendar invite in one click. This is the public demo — everything you enter stays in your own browser.",
+      "ja": "全員が空いている時間を見つけるツール。主催者が調査を作成すると 32 桁のコードが発行され、参加者はマスをクリックして空き時間を選ぶだけ。重なりを即座に集計し、未回答者を表示し、Google カレンダーの招待もワンクリックで作成できます。こちらは公開デモ版で、入力した内容はご自身のブラウザ内にのみ保存されます。",
+      "ko": "모두가 가능한 회의 시간을 찾아주는 도구입니다. 주최자가 설문을 만들면 32자리 코드가 발급되고, 참가자는 칸을 클릭해 가능한 시간을 표시합니다. 겹치는 시간을 실시간으로 계산하고, 아직 응답하지 않은 사람을 보여주며, Google 캘린더 초대도 한 번에 만들 수 있습니다. 여기는 공개 데모 버전으로, 입력한 내용은 본인 브라우저에만 저장됩니다.",
+      "es": "Encuentra un horario que funcione para todos. El organizador crea una encuesta y obtiene un código de 32 caracteres; los participantes hacen clic en las casillas para marcar su disponibilidad, y la herramienta calcula la coincidencia, muestra quién falta por responder y genera una invitación de Google Calendar con un clic. Esta es la demo pública: todo lo que introduzcas se queda en tu propio navegador."
+    },
+    "meta": {
+      "zh-TW": "Web Tool · 時段交集",
+      "zh-CN": "Web Tool · 时段交集",
+      "en": "Web Tool · Availability",
+      "ja": "Web Tool · 空き時間",
+      "ko": "Web Tool · 가능 시간",
+      "es": "Web Tool · Disponibilidad"
+    },
+    "link": "meeting.html",
+    "linkLabel": "use",
+    "newTab": true
+  },
+  {
+    "id": "prompt",
+    "visible": true,
+    "image": "",
+    "icon": "💬",
+    "thumbLabel": "Prompt",
+    "badge": {
+      "zh-TW": "實用工具",
+      "zh-CN": "实用工具",
+      "en": "Utility",
+      "ja": "便利ツール",
+      "ko": "유용한 도구",
+      "es": "Utilidad"
+    },
+    "title": {
+      "zh-TW": "Prompt 儲存系統",
+      "zh-CN": "Prompt 存储系统",
+      "en": "Prompt Repository System",
+      "ja": "プロンプト保存システム",
+      "ko": "프롬프트 저장 시스템",
+      "es": "Sistema de Almacenamiento de Prompts"
+    },
+    "desc": {
+      "zh-TW": "收藏與管理常用的 AI Prompt，簡易註冊登入後即可新增、編輯、一鍵複製，每則 Prompt 可加上 emoji 圖示與用途說明，並設定 Private 或 Public 分享給其他人瀏覽。",
+      "zh-CN": "收藏与管理常用的 AI Prompt，简单注册登录后即可新增、编辑、一键复制，每条 Prompt 可添加 emoji 图标与用途说明，并设置 Private 或 Public 分享给其他人浏览。",
+      "en": "Save and manage your frequently used AI prompts. Easily sign up and log in to add, edit, and copy with one click. Add emoji icons and descriptions to each prompt, and set them to Private or Public to share with others.",
+      "ja": "よく使う AI プロンプトを保存・管理できます。簡単な会員登録・ログインで、追加、編集、ワンタップコピーが可能。各プロンプトには絵文字アイコンや用途の説明を設定でき、プライベート（Private）またはパブリック（Public）に設定して他のユーザーと共有することもできます。",
+      "ko": "자주 사용하는 AI 프롬프트를 저장하고 관리하세요. 간단한 회원가입 및 로그인 후 추가, 수정, 원클릭 복사가 가능합니다. 각 프롬프트에 이모지 아이콘과 용도 설명을 추가할 수 있으며, 비공개(Private) 또는 공개(Public)로 설정하여 다른 사람과 공유할 수 있습니다.",
+      "es": "Guarda y gestiona tus prompts de IA más utilizados. Regístrate e inicia sesión fácilmente para añadir, editar y copiar con un solo clic. Añade iconos emoji y descripciones a cada prompt, y configúralos como Privados o Públicos para compartirlos con los demás."
+    },
+    "meta": {
+      "zh-TW": "Web Tool · Prompt 共享",
+      "zh-CN": "Web Tool · Prompt 共享",
+      "en": "Web Tool · Prompt Sharing",
+      "ja": "Web ツール · プロンプト共有",
+      "ko": "웹 툴 · 프롬프트 공유",
+      "es": "Herramienta Web · Compartir Prompts"
+    },
+    "link": "prompt.html",
+    "linkLabel": "use",
+    "newTab": true
+  }
+]

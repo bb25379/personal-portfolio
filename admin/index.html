@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>後台管理｜Ducky Portfolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#F8F6F1;--surface:#FFFFFF;--surface2:#F2EFE8;
+  --border:#E0D9CE;--border2:#C8BFB0;
+  --ink:#1C1917;--ink2:#57534E;--ink3:#A8A29E;
+  --gold:#B8913A;--gold-dark:#8E6B22;--gold-pale:#F5EDD8;--gold-mid:#E8D5A8;
+  --red:#B4432F;--red-pale:#F8E4DF;--green:#4C7A3D;--green-pale:#E3EEDC;
+  --sans:'Inter',-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+}
+html,body{height:100%;}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit;}
+.hidden{display:none !important;}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;white-space:nowrap;transition:all .15s;}
+.btn:hover{border-color:var(--border2);background:var(--surface2);}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:500;}
+.btn.primary:hover{background:var(--gold-dark);border-color:var(--gold-dark);}
+.btn.danger{color:var(--red);}
+.btn.danger:hover{background:var(--red-pale);border-color:#E7B9AE;}
+.btn.sm{padding:5px 9px;font-size:13px;border-radius:7px;}
+.btn.icon{padding:5px 8px;min-width:32px;justify-content:center;}
+
+/* login */
+.login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;}
+.login-card{width:100%;max-width:460px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;}
+.login-card h1{font-size:22px;font-weight:600;margin-bottom:.3rem;}
+.login-card .sub{color:var(--ink3);margin-bottom:1.4rem;font-size:13px;}
+.login-card details{margin-top:1.2rem;background:var(--surface2);border-radius:10px;padding:.8rem 1rem;font-size:13px;color:var(--ink2);line-height:1.8;}
+.login-card summary{cursor:pointer;font-weight:500;color:var(--ink);}
+.login-card ol{padding-left:1.2rem;margin-top:.4rem;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.err{color:var(--red);font-size:13px;margin-top:.6rem;min-height:1em;}
+
+/* fields */
+.fld{margin-bottom:1rem;}
+.fld>label,.lbl{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:5px;}
+.req{color:var(--red);}
+.hint{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.5;}
+input[type=text],input[type=url],input[type=password],input[type=email],select,textarea{
+  width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);outline:none;transition:border-color .15s;}
+textarea{resize:vertical;line-height:1.6;}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);}
+.i18n details{margin-top:6px;}
+.i18n summary{font-size:12.5px;color:var(--gold-dark);cursor:pointer;user-select:none;}
+.i18n .cnt{color:var(--ink3);}
+.i18n .langs{margin-top:6px;padding:10px;background:var(--surface2);border-radius:8px;display:flex;flex-direction:column;gap:6px;}
+.lrow{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:start;}
+.lrow span{font-size:12px;color:var(--ink3);padding-top:9px;}
+.toggle,.fld>label.toggle{display:inline-flex;margin-bottom:0;align-items:center;gap:8px;cursor:pointer;user-select:none;}
+.toggle input{display:none;}
+.toggle .sw{display:inline-block;width:38px;height:22px;border-radius:11px;background:var(--border2);position:relative;transition:background .15s;flex-shrink:0;}
+.toggle .sw::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;}
+.toggle input:checked+.sw{background:var(--gold);}
+.toggle input:checked+.sw::after{left:19px;}
+.group-title{font-size:15px;font-weight:600;margin:1.8rem 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
+.group-title:first-child{margin-top:0;}
+
+/* image field */
+.imgf{display:flex;gap:12px;align-items:flex-start;}
+.imgf .prev{width:180px;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--border);background:var(--surface2);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:12px;}
+.imgf .prev.sq{width:110px;aspect-ratio:1;border-radius:50%;}
+.imgf .prev img{width:100%;height:100%;object-fit:cover;display:block;}
+.imgf .imgside{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.imgf .path{font-size:11.5px;color:var(--ink3);word-break:break-all;}
+.newtag{display:inline-block;font-size:11px;background:var(--green-pale);color:var(--green);padding:1px 7px;border-radius:10px;margin-left:4px;}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:8px;}
+.gtile{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface);}
+.gtile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--surface2);}
+.gtile input{border:none;border-top:1px solid var(--border);border-radius:0;font-size:12px;padding:6px 8px;}
+.gtile .gbar{display:flex;justify-content:space-between;padding:4px;border-top:1px solid var(--border);background:var(--surface2);}
+.gtile .gbar button{border:none;background:none;cursor:pointer;padding:2px 8px;border-radius:5px;color:var(--ink2);}
+.gtile .gbar button:hover{background:var(--surface);}
+
+/* sub-list */
+.sublist{display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
+.subitem{border:1px solid var(--border);border-radius:10px;padding:12px 12px 2px;background:var(--surface);position:relative;}
+.subitem .subbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.subitem .subbar b{font-size:12px;color:var(--ink3);font-weight:500;}
+
+/* app layout */
+.app{display:flex;min-height:100%;}
+.side{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:1.6rem 1rem;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;}
+.brand{font-size:17px;font-weight:600;padding:0 .6rem;margin-bottom:.2rem;}
+.brand span{color:var(--gold);}
+.brand-sub{font-size:12px;color:var(--ink3);padding:0 .6rem;margin-bottom:1.6rem;word-break:break-all;}
+.tabs{display:flex;flex-direction:column;gap:2px;}
+.tab{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--ink2);border:none;background:none;text-align:left;width:100%;}
+.tab:hover{background:var(--surface2);}
+.tab.active{background:var(--gold-pale);color:var(--gold-dark);font-weight:500;}
+.tab .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:auto;}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:13px;}
+.side-foot a,.side-foot button{color:var(--ink2);text-decoration:none;background:none;border:none;cursor:pointer;text-align:left;padding:6px 12px;border-radius:7px;}
+.side-foot a:hover,.side-foot button:hover{background:var(--surface2);}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(248,246,241,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 2rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.status{flex:1;min-width:200px;font-size:13px;color:var(--ink3);}
+.status.dirty{color:var(--gold-dark);}
+.status.dirty::before{content:'●';margin-right:6px;}
+.content{padding:1.8rem 2rem 4rem;max-width:980px;width:100%;}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:1.2rem;flex-wrap:wrap;}
+.head h2{font-size:22px;font-weight:600;}
+.head h2 small{font-size:13px;color:var(--ink3);font-weight:400;margin-left:8px;}
+.desc{color:var(--ink3);font-size:13px;margin:-.6rem 0 1.2rem;line-height:1.6;}
+
+/* rows */
+.rows{display:flex;flex-direction:column;gap:8px;}
+.rowi{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;transition:border-color .15s;}
+.rowi:hover{border-color:var(--gold-mid);}
+.rowi.off{opacity:.55;}
+.rowi .th{width:96px;aspect-ratio:16/9;border-radius:7px;background:var(--surface2);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--border);}
+.rowi .th img{width:100%;height:100%;object-fit:cover;}
+.rowi .th.icon{width:44px;aspect-ratio:1;font-size:20px;}
+.rowi .info{flex:1;min-width:0;cursor:pointer;}
+.rowi .t{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rowi .m{font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+.rowi .acts{display:flex;gap:4px;align-items:center;}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:1px;font-weight:400;}
+.pill.hid{background:var(--surface2);color:var(--ink3);border:1px solid var(--border);}
+.pill.chg{background:var(--gold-pale);color:var(--gold-dark);}
+.empty{padding:3rem;text-align:center;color:var(--ink3);border:1px dashed var(--border2);border-radius:12px;}
+
+/* drawer */
+.dim{position:fixed;inset:0;background:rgba(28,25,23,.4);z-index:50;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(680px,100%);background:var(--bg);z-index:51;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.12);}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--surface);}
+.drawer-head h3{flex:1;font-size:16px;font-weight:600;}
+.drawer-body{flex:1;overflow-y:auto;padding:20px;}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(28,25,23,.45);padding:1rem;}
+.modal-card{background:var(--surface);border-radius:14px;max-width:440px;width:100%;padding:1.4rem;}
+.modal-card p{line-height:1.7;margin-bottom:1.2rem;white-space:pre-line;}
+.modal-card .acts{display:flex;justify-content:flex-end;gap:8px;}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;z-index:90;font-size:13.5px;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.2);}
+.toast.ok{background:var(--green);} .toast.bad{background:var(--red);}
+.toast a{color:#fff;text-decoration:underline;}
+.loading{padding:4rem;text-align:center;color:var(--ink3);}
+
+@media (max-width:820px){
+  .app{flex-direction:column;}
+  .side{width:100%;height:auto;position:static;padding:1rem;border-right:none;border-bottom:1px solid var(--border);}
+  .brand-sub{margin-bottom:.8rem;}
+  .tabs{flex-direction:row;overflow-x:auto;gap:4px;}
+  .tab{width:auto;white-space:nowrap;}
+  .side-foot{flex-direction:row;flex-wrap:wrap;margin-top:.6rem;}
+  .topbar{padding:10px 1rem;}
+  .content{padding:1.2rem 1rem 4rem;}
+  .rowi{flex-wrap:wrap;}
+  .rowi .th{width:72px;}
+  .rowi .acts{width:100%;justify-content:flex-end;}
+  .imgf{flex-direction:column;}
+  .row2{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ 登入 ══ -->
+<div class="login hidden" id="loginView">
+  <div class="login-card">
+    <h1>🔐 網站後台</h1>
+    <div class="sub">用 GitHub Token 連線，修改會直接存進你的 repo 並自動更新網站。</div>
+    <div class="row2">
+      <div class="fld"><label>GitHub 帳號</label><input type="text" id="cfgOwner" value="bb25379"></div>
+      <div class="fld"><label>Repo 名稱</label><input type="text" id="cfgRepo" value="personal-portfolio"></div>
+    </div>
+    <div class="fld"><label>分支</label><input type="text" id="cfgBranch" value="main"></div>
+    <div class="fld"><label>GitHub Token</label><input type="password" id="cfgToken" placeholder="github_pat_..." autocomplete="off"></div>
+    <label class="toggle" style="margin-bottom:1rem;"><input type="checkbox" id="cfgRemember" checked><span class="sw"></span><span>在這台裝置記住 Token</span></label>
+    <div><button class="btn primary" id="loginBtn" style="width:100%;justify-content:center;">連線</button></div>
+    <div class="err" id="loginErr"></div>
+    <details>
+      <summary>第一次使用：怎麼拿到 Token？（約 2 分鐘）</summary>
+      <ol>
+        <li>打開 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → 建立 Fine-grained token</a></li>
+        <li>Token name 隨便取，例如「portfolio-admin」；Expiration 建議選 90 天或 1 年</li>
+        <li>Repository access 選 <b>Only select repositories</b> → 只勾 <b>personal-portfolio</b></li>
+        <li>Permissions → Repository permissions → <b>Contents</b> 設為 <b>Read and write</b>（其他都不用動）</li>
+        <li>按 Generate token，把 <code>github_pat_</code> 開頭那串貼到上面</li>
+      </ol>
+      <div style="margin-top:.4rem;">Token 只存在你自己的瀏覽器裡，不會傳到 GitHub 以外的地方。這把 Token 只能動這一個 repo。</div>
+    </details>
+  </div>
+</div>
+
+<!-- ══ 主畫面 ══ -->
+<div class="app hidden" id="appView">
+  <aside class="side">
+    <div class="brand">D<span>.</span> 後台管理</div>
+    <div class="brand-sub" id="repoLabel"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="side-foot">
+      <a href="../index.html" target="_blank" rel="noopener">↗ 開啟網站</a>
+      <a id="repoLink" target="_blank" rel="noopener">↗ GitHub Repo</a>
+      <button id="reloadBtn">↻ 重新載入資料</button>
+      <button id="logoutBtn">⎋ 登出</button>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="status" id="status">已同步</div>
+      <button class="btn" id="discardBtn" disabled>放棄變更</button>
+      <button class="btn primary" id="publishBtn" disabled>🚀 發布到網站</button>
+    </div>
+    <div class="content" id="content"><div class="loading">載入中…</div></div>
+  </div>
+</div>
+
+<script>
+/* ═════════════════════════ 設定 ═════════════════════════ */
+var LANGS = [["zh-TW","繁中"],["zh-CN","簡中"],["en","English"],["ja","日本語"],["ko","한국어"],["es","Español"]];
+var FILES = ["projects","tools","travel","certs","site"];
+var STORE_KEY = "pp_admin_cfg";
+var CFG = null;
+var ORIG = {};      // 檔名 → 發布時的 JSON 字串
+var DATA = {};      // 檔名 → 目前編輯中的資料
+var PENDING = {};   // 圖片路徑 → {b64, dataUrl}（尚未上傳）
+var HEAD_SHA = "";  // 載入時的 commit
+var TAB = "projects";
+
+var LINK_LABELS = [["view","去看看"],["use","去使用"],["play","去遊玩"],["download","去下載"],["read","去閱讀"]];
+
+function cardFields(kind){
+  var f = [
+    {k:"title", t:"i18n", label:"標題", req:true},
+    {k:"badge", t:"i18n", label:"分類標籤", hint:"卡片左上角的小膠囊，例如：互動遊戲、實用工具、旅行足跡"},
+    {k:"desc", t:"i18nArea", label:"卡片簡介", rows:4},
+    {k:"meta", t:"i18n", label:"卡片底部小字", hint:"例如：Web Tool · 標記 / 標註"},
+    {k:"image", t:"image", label:"封面圖片", hint:"建議 16:9 橫圖。上傳時會自動壓縮成 WebP（最寬 1600px）", maxW:1600},
+    {k:"icon", t:"text", label:"沒有圖片時顯示的 Emoji", half:true},
+    {k:"thumbLabel", t:"text", label:"沒有圖片時的小字", half:true},
+    {k:"link", t:"text", label:"按鈕連結", hint: kind === "travel"
+        ? "可留空：留空時會自動使用內建旅遊頁（顯示下方的內文＋相簿）。也可填自己做好的頁面，例如 trip-1.html"
+        : "外部網址（https://…）或站內檔名（例如 marker.html）。留空 = 按鈕變灰不能點"},
+    {k:"linkLabel", t:"select", label:"按鈕文字", options:LINK_LABELS, half:true},
+    {k:"newTab", t:"toggle", label:"在新分頁開啟", half:true},
+  ];
+  if(kind === "travel"){
+    f.splice(1, 0, {k:"location", t:"i18n", label:"地點", half:true}, {k:"date", t:"text", label:"日期", placeholder:"例如 2026/08/10 – 08/14", half:true});
+    f.push({group:"旅遊內文（內建旅遊頁用）"});
+    f.push({k:"body", t:"i18nArea", label:"內文", rows:10, hint:"空一行 = 新段落"});
+    f.push({k:"gallery", t:"gallery", label:"相簿照片", hint:"可一次選多張，會自動壓縮（最寬 2000px）", maxW:2000});
+  }
+  f.push({k:"id", t:"text", label:"代碼（英數，網址用）", hint: kind === "travel" ? "旅遊頁網址會是 travel.html?id=這個代碼" : "內部識別用，通常不用改", half:true});
+  f.push({k:"visible", t:"toggle", label:"顯示在網站上", half:true});
+  return f;
+}
+
+var COLS = {
+  projects: {name:"作品", icon:"🗂", dir:"assets/img/projects", fields:cardFields("project"),
+    desc:"首頁「我的作品」區塊。用 ↑ ↓ 調整順序，網站會照這個順序顯示。",
+    blank:function(){ return {id:newId("p"), visible:true, image:"", icon:"✨", thumbLabel:"", badge:{}, title:{}, desc:{}, meta:{}, link:"", linkLabel:"view", newTab:true}; }},
+  tools: {name:"開發工具", icon:"🛠", dir:"assets/img/tools", fields:cardFields("tool"),
+    desc:"首頁「開發工具」區塊。",
+    blank:function(){ return {id:newId("t"), visible:true, image:"", icon:"🧰", thumbLabel:"", badge:{"zh-TW":"實用工具"}, title:{}, desc:{}, meta:{}, link:"", linkLabel:"use", newTab:true}; }},
+  travel: {name:"旅遊", icon:"✈️", dir:"assets/img/travel", fields:cardFields("travel"),
+    desc:"首頁「旅遊分享」區塊。不想自己做網頁的話，連結留空、填內文和相簿，就會自動產生旅遊頁。",
+    blank:function(){ return {id:newId("trip"), visible:true, image:"", icon:"✈️", thumbLabel:"Travel", badge:{"zh-TW":"旅行足跡"}, title:{}, desc:{}, meta:{"zh-TW":"Travel Log · 景點紀錄"}, link:"", linkLabel:"read", newTab:true, location:{}, date:"", body:{}, gallery:[]}; }},
+  certs: {name:"證照", icon:"🏅", dir:"", isCert:true,
+    desc:"同時顯示在首頁大頭照旁的證照列，以及「學歷與證照」區塊。",
+    fields:[
+      {k:"name", t:"text", label:"證照名稱", req:true},
+      {k:"period", t:"text", label:"有效期間", placeholder:"例如 2025-2028", half:true},
+      {k:"icon", t:"text", label:"圖示 Emoji", half:true},
+      {k:"link", t:"text", label:"驗證連結（選填）", hint:"例如 Credly 徽章網址，填了證照會變成可點擊"},
+      {k:"id", t:"text", label:"代碼", half:true},
+      {k:"visible", t:"toggle", label:"顯示在網站上", half:true},
+    ],
+    blank:function(){ return {id:newId("cert"), visible:true, icon:"🏅", name:"", period:"", link:""}; }},
+};
+
+var SITE_FIELDS = [
+  {group:"基本資料"},
+  {k:"photo", t:"image", label:"大頭照", maxW:600, square:true, dir:"assets/img/profile", hint:"會自動裁成正方形並壓縮"},
+  {k:"nameMain", t:"text", label:"名字（一般字）", half:true},
+  {k:"nameAccent", t:"text", label:"名字（金色字）", half:true},
+  {k:"logo", t:"text", label:"左上角 Logo 字", half:true},
+  {k:"logoSub", t:"text", label:"Logo 下方小字", half:true},
+  {k:"heroTitle", t:"i18n", label:"名字上方的小標"},
+  {k:"heroBio", t:"i18nArea", label:"自我介紹", rows:4},
+  {k:"tags", t:"list", label:"自我介紹下方的標籤", itemName:"標籤", fields:[{k:"text", t:"i18n", label:"標籤文字"}], blank:function(){ return {text:{}}; }},
+  {group:"社群連結"},
+  {k:"social", t:"object", fields:[
+    {k:"email", t:"text", label:"Email", half:true},
+    {k:"linkedin", t:"text", label:"LinkedIn 網址", half:true},
+    {k:"github", t:"text", label:"GitHub 網址", half:true},
+    {k:"ithomeProfile", t:"text", label:"iThome 個人頁（側欄）", half:true},
+    {k:"ithome", t:"text", label:"iThome 連結（頁尾）"},
+  ]},
+  {group:"關於我"},
+  {k:"techSkills", t:"lines", label:"技術專長", hint:"一行一個", rows:6},
+  {k:"multiSkills", t:"lines", label:"跨領域技能與興趣", hint:"一行一個", rows:5},
+  {k:"experience", t:"list", label:"工作經歷", itemName:"經歷", fields:[
+    {k:"role", t:"i18n", label:"職稱"}, {k:"place", t:"i18n", label:"公司 · 期間"}], blank:function(){ return {role:{}, place:{}}; }},
+  {k:"education", t:"list", label:"學歷", itemName:"學歷", hint:"證照請到左邊「證照」管理，會自動顯示在學歷上方", fields:[
+    {k:"school", t:"i18n", label:"學校 · 科系"}, {k:"period", t:"text", label:"期間"}], blank:function(){ return {school:{}, period:""}; }},
+  {k:"updates", t:"list", label:"近期動態", itemName:"動態", fields:[
+    {k:"title", t:"i18n", label:"標題"}, {k:"meta", t:"i18n", label:"日期 · 說明"}], blank:function(){ return {title:{}, meta:{}}; }},
+  {group:"頁尾"},
+  {k:"footer", t:"i18n", label:"頁尾文字"},
+];
+
+/* ═════════════════════════ 小工具 ═════════════════════════ */
+function $(id){ return document.getElementById(id); }
+function el(tag, attrs, kids){
+  var e = document.createElement(tag);
+  if(attrs) Object.keys(attrs).forEach(function(k){
+    var v = attrs[k];
+    if(v == null || v === false) return;
+    if(k === "class") e.className = v;
+    else if(k === "text") e.textContent = v;
+    else if(k === "html") e.innerHTML = v;
+    else if(k.indexOf("on") === 0) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  });
+  (kids || []).forEach(function(c){ if(c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function json(o){ return JSON.stringify(o, null, 2) + "\n"; }
+function tw(v){ return v == null ? "" : (typeof v === "string" ? v : (v["zh-TW"] || "")); }
+function newId(p){ return p + "-" + Date.now().toString(36); }
+function slug(s){ return String(s || "img").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "img"; }
+
+function imgSrc(path){
+  if(!path) return "";
+  if(PENDING[path]) return PENDING[path].dataUrl;
+  if(/^https?:/.test(path)) return path;
+  return "../" + path;
+}
+function rawUrl(path){ return "https://raw.githubusercontent.com/" + CFG.owner + "/" + CFG.repo + "/" + CFG.branch + "/" + path; }
+function imgEl(path, cls){
+  var i = el("img", {src: imgSrc(path), alt: "", loading: "lazy", class: cls});
+  i.addEventListener("error", function once(){ i.removeEventListener("error", once); if(!PENDING[path] && !/^https?:/.test(path)) i.src = rawUrl(path); });
+  return i;
+}
+
+var toastTimer;
+function toast(msg, kind, ms){
+  var t = $("toastEl");
+  if(!t){ t = el("div", {id:"toastEl"}); document.body.appendChild(t); }
+  t.className = "toast " + (kind || "");
+  t.innerHTML = msg;
+  t.style.display = "block";
+  clearTimeout(toastTimer);
+  if(ms !== 0) toastTimer = setTimeout(function(){ t.style.display = "none"; }, ms || 3200);
+}
+function ask(msg, okText, danger){
+  return new Promise(function(res){
+    var m = el("div", {class:"modal"}, [el("div", {class:"modal-card"}, [
+      el("p", {text: msg}),
+      el("div", {class:"acts"}, [
+        el("button", {class:"btn", text:"取消", onclick:function(){ m.remove(); res(false); }}),
+        el("button", {class:"btn " + (danger ? "danger" : "primary"), text: okText || "確定", onclick:function(){ m.remove(); res(true); }}),
+      ])
+    ])]);
+    document.body.appendChild(m);
+  });
+}
+
+/* ═════════════════════════ GitHub API ═════════════════════════ */
+function gh(path, opt){
+  opt = opt || {};
+  var headers = {
+    "Authorization": "Bearer " + CFG.token,
+    "Accept": opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+  if(opt.body) headers["Content-Type"] = "application/json";
+  return fetch("https://api.github.com/repos/" + CFG.owner + "/" + CFG.repo + path, {
+    method: opt.method || "GET", headers: headers, cache: "no-store",
+    body: opt.body ? JSON.stringify(opt.body) : undefined
+  }).then(function(r){
+    if(!r.ok){
+      return r.text().then(function(t){
+        var msg = r.status + " ";
+        try{ msg += JSON.parse(t).message; }catch(e){ msg += t.slice(0, 120); }
+        if(r.status === 401) msg = "Token 無效或已過期（401）";
+        if(r.status === 403 || r.status === 404) msg += "（請確認 Token 有這個 repo 的 Contents: Read and write 權限）";
+        throw new Error(msg);
+      });
+    }
+    return opt.raw ? r.text() : r.json();
+  });
+}
+
+function loadAll(){
+  $("content").innerHTML = '<div class="loading">從 GitHub 載入資料中…</div>';
+  return gh("/git/ref/heads/" + encodeURIComponent(CFG.branch)).then(function(ref){
+    HEAD_SHA = ref.object.sha;
+    return Promise.all(FILES.map(function(f){
+      return gh("/contents/data/" + f + ".json?ref=" + HEAD_SHA, {raw:true});
+    }));
+  }).then(function(texts){
+    FILES.forEach(function(f, i){
+      var obj = JSON.parse(texts[i]);
+      ORIG[f] = json(obj);
+      DATA[f] = obj;
+    });
+    PENDING = {};
+    renderTabs(); renderContent(); updateStatus();
+  });
+}
+
+/* 收集資料裡所有引用的圖片路徑 */
+function collectImages(){
+  var set = {};
+  function walk(v, key){
+    if(Array.isArray(v)) v.forEach(function(x){ walk(x, key); });
+    else if(v && typeof v === "object") Object.keys(v).forEach(function(k){ walk(v[k], k); });
+    else if(typeof v === "string" && (key === "image" || key === "photo" || key === "src") && /^assets\/img\//.test(v)) set[v] = 1;
+  }
+  Array.prototype.slice.call(arguments).forEach(function(d){ walk(d); });
+  return set;
+}
+
+function changedFiles(){ return FILES.filter(function(f){ return DATA[f] && json(DATA[f]) !== ORIG[f]; }); }
+
+function publish(){
+  var files = changedFiles();
+  if(!files.length) return;
+  var origData = FILES.map(function(f){ return JSON.parse(ORIG[f]); });
+  var nowData = FILES.map(function(f){ return DATA[f]; });
+  var refsNew = collectImages.apply(null, nowData);
+  var refsOld = collectImages.apply(null, origData);
+  var uploads = Object.keys(refsNew).filter(function(p){ return PENDING[p]; });
+  var deletes = Object.keys(refsOld).filter(function(p){ return !refsNew[p]; });
+
+  var btn = $("publishBtn"); btn.disabled = true; $("discardBtn").disabled = true;
+  var head, baseTree, existing = {};
+  toast("⏳ 發布中…（檢查 GitHub 狀態）", "", 0);
+
+  return gh("/git/ref/heads/" + encodeURIComponent(CFG.branch)).then(function(ref){
+    head = ref.object.sha;
+    if(head === HEAD_SHA) return true;
+    /* 有人在 GitHub 上動過：檢查我們要改的檔案是不是也被改了 */
+    return Promise.all(files.map(function(f){
+      return gh("/contents/data/" + f + ".json?ref=" + head, {raw:true}).then(function(t){ return json(JSON.parse(t)) === ORIG[f]; });
+    })).then(function(same){
+      if(same.every(Boolean)) return true;
+      $("toastEl").style.display = "none";
+      return ask("GitHub 上的資料在你開啟後台之後被改過（可能是在別的裝置或直接在 GitHub 上編輯）。\n\n繼續發布會用你現在的版本覆蓋那些修改。", "仍要覆蓋", true);
+    });
+  }).then(function(go){
+    if(!go) throw new Error("__cancel");
+    return gh("/git/commits/" + head);
+  }).then(function(c){
+    baseTree = c.tree.sha;
+    return gh("/git/trees/" + baseTree + "?recursive=1");
+  }).then(function(t){
+    (t.tree || []).forEach(function(x){ existing[x.path] = 1; });
+    var chain = Promise.resolve(), tree = [], n = 0;
+    uploads.forEach(function(p){
+      chain = chain.then(function(){
+        n++; toast("⏳ 上傳圖片 " + n + " / " + uploads.length + "…", "", 0);
+        return gh("/git/blobs", {method:"POST", body:{content: PENDING[p].b64, encoding:"base64"}});
+      }).then(function(b){ tree.push({path:p, mode:"100644", type:"blob", sha:b.sha}); });
+    });
+    return chain.then(function(){
+      files.forEach(function(f){ tree.push({path:"data/" + f + ".json", mode:"100644", type:"blob", content: json(DATA[f])}); });
+      deletes.forEach(function(p){ if(existing[p]) tree.push({path:p, mode:"100644", type:"blob", sha:null}); });
+      toast("⏳ 建立 commit…", "", 0);
+      return gh("/git/trees", {method:"POST", body:{base_tree: baseTree, tree: tree}});
+    });
+  }).then(function(t){
+    var names = files.map(function(f){ return f === "site" ? "網站文字" : COLS[f].name; }).join("、");
+    var msg = "後台更新：" + names + (uploads.length ? "（+" + uploads.length + " 張圖片）" : "") + (deletes.length ? "（移除 " + deletes.length + " 張舊圖）" : "");
+    return gh("/git/commits", {method:"POST", body:{message: msg, tree: t.sha, parents:[head]}});
+  }).then(function(c){
+    return gh("/git/refs/heads/" + encodeURIComponent(CFG.branch), {method:"PATCH", body:{sha: c.sha}}).then(function(){ return c; });
+  }).then(function(c){
+    HEAD_SHA = c.sha;
+    FILES.forEach(function(f){ ORIG[f] = json(DATA[f]); });
+    PENDING = {};
+    updateStatus(); renderTabs(); renderContent();
+    toast('✅ 發布成功！網站約 1 分鐘後更新。<a href="https://github.com/' + CFG.owner + "/" + CFG.repo + "/commit/" + c.sha + '" target="_blank">看 commit</a>', "ok", 7000);
+  }).catch(function(e){
+    updateStatus();
+    if(e.message === "__cancel"){ $("toastEl").style.display = "none"; return; }
+    toast("❌ 發布失敗：" + e.message, "bad", 9000);
+  });
+}
+
+/* ═════════════════════════ 圖片處理 ═════════════════════════ */
+function readDataURL(blob){
+  return new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); });
+}
+function loadImage(file){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){ res(img); };
+    img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error("無法讀取這張圖片（" + (file.type || file.name) + "）")); };
+    img.src = url;
+  });
+}
+function processImage(file, maxW, square){
+  if(/svg|gif/.test(file.type)){
+    return readDataURL(file).then(function(d){ return {dataUrl:d, b64:d.split(",")[1], ext:/svg/.test(file.type) ? "svg" : "gif"}; });
+  }
+  return loadImage(file).then(function(img){
+    var sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
+    if(square){ var s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
+    var scale = Math.min(1, maxW / sw);
+    var c = document.createElement("canvas");
+    c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
+    var ctx = c.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    function toBlob(type, q){ return new Promise(function(r){ c.toBlob(r, type, q); }); }
+    return toBlob("image/webp", 0.82).then(function(b){
+      if(b && b.type === "image/webp") return {blob:b, ext:"webp"};
+      return toBlob("image/jpeg", 0.85).then(function(b2){ return {blob:b2, ext:"jpg"}; });  // Safari 不支援輸出 WebP
+    });
+  }).then(function(r){
+    return readDataURL(r.blob).then(function(d){ return {dataUrl:d, b64:d.split(",")[1], ext:r.ext, size:r.blob.size}; });
+  });
+}
+function addPendingImage(file, dir, base, maxW, square){
+  return processImage(file, maxW, square).then(function(r){
+    var p = dir + "/" + slug(base) + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + "." + r.ext;
+    PENDING[p] = {b64:r.b64, dataUrl:r.dataUrl};
+    return p;
+  });
+}
+function pickFiles(multiple){
+  return new Promise(function(res){
+    var i = el("input", {type:"file", accept:"image/*", multiple: multiple || null, style:"display:none"});
+    i.addEventListener("change", function(){ res(Array.prototype.slice.call(i.files || [])); i.remove(); });
+    document.body.appendChild(i); i.click();
+  });
+}
+
+/* ═════════════════════════ 表單產生器 ═════════════════════════ */
+/* ctx: {dir, base(), onChange()} */
+function buildFields(obj, fields, ctx){
+  var wrap = el("div"), rowBuf = null;
+  fields.forEach(function(f){
+    if(f.group){ wrap.appendChild(el("div", {class:"group-title", text:f.group})); rowBuf = null; return; }
+    var node = fieldEl(obj, f, ctx);
+    if(f.half){
+      if(!rowBuf){ rowBuf = el("div", {class:"row2"}); wrap.appendChild(rowBuf); rowBuf.appendChild(node); }
+      else { rowBuf.appendChild(node); rowBuf = null; }
+    } else { rowBuf = null; wrap.appendChild(node); }
+  });
+  return wrap;
+}
+
+function fieldEl(obj, f, ctx){
+  var changed = function(){ ctx.onChange && ctx.onChange(); };
+  var label = f.label ? el("label", {}, [f.label, f.req ? el("span", {class:"req", text:" *"}) : null]) : null;
+  var hint = f.hint ? el("div", {class:"hint", text:f.hint}) : null;
+  var box = el("div", {class:"fld"});
+
+  if(f.t === "text"){
+    var inp = el("input", {type:"text", value: obj[f.k] == null ? "" : obj[f.k], placeholder: f.placeholder});
+    inp.addEventListener("input", function(){ obj[f.k] = inp.value; changed(); });
+    [label, inp, hint].forEach(function(n){ if(n) box.appendChild(n); });
+  }
+  else if(f.t === "select"){
+    var sel = el("select", {}, f.options.map(function(o){ return el("option", {value:o[0], text:o[1]}); }));
+    sel.value = obj[f.k] || f.options[0][0];
+    sel.addEventListener("change", function(){ obj[f.k] = sel.value; changed(); });
+    [label, sel, hint].forEach(function(n){ if(n) box.appendChild(n); });
+  }
+  else if(f.t === "toggle"){
+    var cb = el("input", {type:"checkbox"}); cb.checked = obj[f.k] !== false;
+    cb.addEventListener("change", function(){ obj[f.k] = cb.checked; changed(); });
+    box.appendChild(el("span", {class:"lbl", html:"&nbsp;"}));
+    box.appendChild(el("label", {class:"toggle"}, [cb, el("span", {class:"sw"}), el("span", {text:f.label})]));
+    if(hint) box.appendChild(hint);
+  }
+  else if(f.t === "i18n" || f.t === "i18nArea"){
+    if(typeof obj[f.k] === "string") obj[f.k] = {"zh-TW": obj[f.k]};
+    if(!obj[f.k]) obj[f.k] = {};
+    var val = obj[f.k];
+    var area = f.t === "i18nArea";
+    var mk = function(lang){
+      var i = area ? el("textarea", {rows: lang === "zh-TW" ? (f.rows || 3) : Math.max(2, Math.round((f.rows || 3) * .7))}) : el("input", {type:"text"});
+      i.value = val[lang] || "";
+      i.addEventListener("input", function(){
+        if(i.value) val[lang] = i.value; else delete val[lang];
+        updCnt(); changed();
+      });
+      return i;
+    };
+    var cnt = el("span", {class:"cnt"});
+    var updCnt = function(){
+      var n = LANGS.slice(1).filter(function(l){ return val[l[0]]; }).length;
+      cnt.textContent = "（已填 " + n + "/5，沒填的會顯示繁中）";
+    };
+    updCnt();
+    var langs = el("div", {class:"langs"}, LANGS.slice(1).map(function(l){
+      return el("div", {class:"lrow"}, [el("span", {text:l[1]}), mk(l[0])]);
+    }));
+    var det = el("details", {}, [el("summary", {}, ["🌐 其他語言 ", cnt]), langs,
+      el("div", {class:"hint", text:"改了繁中的話，記得把其他語言也一起更新（或清空，讓它顯示繁中）。"})]);
+    if(label) box.appendChild(label);
+    box.appendChild(el("div", {class:"i18n"}, [mk("zh-TW"), det]));
+    if(hint) box.appendChild(hint);
+  }
+  else if(f.t === "lines"){
+    var ta = el("textarea", {rows: f.rows || 4});
+    ta.value = (obj[f.k] || []).join("\n");
+    ta.addEventListener("input", function(){ obj[f.k] = ta.value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean); changed(); });
+    [label, ta, hint].forEach(function(n){ if(n) box.appendChild(n); });
+  }
+  else if(f.t === "object"){
+    if(!obj[f.k]) obj[f.k] = {};
+    return buildFields(obj[f.k], f.fields, ctx);
+  }
+  else if(f.t === "image"){
+    var dir = f.dir || ctx.dir;
+    var prev = el("div", {class:"prev" + (f.square ? " sq" : "")});
+    var pathEl = el("div", {class:"path"});
+    var rmBtn = el("button", {class:"btn sm danger", type:"button", text:"移除圖片"});
+    var draw = function(){
+      prev.innerHTML = "";
+      var p = obj[f.k];
+      if(p) prev.appendChild(imgEl(p)); else prev.textContent = "（沒有圖片）";
+      pathEl.innerHTML = "";
+      if(p){ pathEl.textContent = p; if(PENDING[p]) pathEl.appendChild(el("span", {class:"newtag", text:"待上傳"})); }
+      rmBtn.classList.toggle("hidden", !p);
+    };
+    var pick = el("button", {class:"btn sm", type:"button", text:"📷 選擇圖片", onclick:function(){
+      pickFiles(false).then(function(fs){
+        if(!fs.length) return;
+        toast("⏳ 壓縮圖片中…", "", 0);
+        return addPendingImage(fs[0], dir, ctx.base ? ctx.base() : f.k, f.maxW || 1600, f.square).then(function(p){
+          obj[f.k] = p; draw(); changed(); toast("圖片已加入，記得按「套用」再「發布」", "ok");
+        });
+      }).catch(function(e){ toast("❌ " + e.message, "bad"); });
+    }});
+    rmBtn.addEventListener("click", function(){ obj[f.k] = ""; draw(); changed(); });
+    draw();
+    if(label) box.appendChild(label);
+    box.appendChild(el("div", {class:"imgf"}, [prev, el("div", {class:"imgside"}, [el("div", {}, [pick, " ", rmBtn]), pathEl, hint])]));
+  }
+  else if(f.t === "gallery"){
+    if(!Array.isArray(obj[f.k])) obj[f.k] = [];
+    var list = obj[f.k];
+    var grid = el("div", {class:"gal"});
+    var draw2 = function(){
+      grid.innerHTML = "";
+      list.forEach(function(g, i){
+        if(typeof g.caption === "string") g.caption = {"zh-TW": g.caption};
+        if(!g.caption) g.caption = {};
+        var cap = el("input", {type:"text", placeholder:"照片說明（選填）", value: g.caption["zh-TW"] || ""});
+        cap.addEventListener("input", function(){ if(cap.value) g.caption["zh-TW"] = cap.value; else delete g.caption["zh-TW"]; changed(); });
+        var mv = function(d){ return function(){ var j = i + d; if(j < 0 || j >= list.length) return; var t = list[i]; list[i] = list[j]; list[j] = t; draw2(); changed(); }; };
+        grid.appendChild(el("div", {class:"gtile"}, [imgEl(g.src), cap, el("div", {class:"gbar"}, [
+          el("button", {type:"button", title:"往前", text:"←", onclick: mv(-1)}),
+          el("button", {type:"button", title:"移除", text:"✕", onclick:function(){ list.splice(i, 1); draw2(); changed(); }}),
+          el("button", {type:"button", title:"往後", text:"→", onclick: mv(1)}),
+        ])]));
+      });
+    };
+    var add = el("button", {class:"btn sm", type:"button", text:"＋ 加入照片（可多選）", onclick:function(){
+      pickFiles(true).then(function(fs){
+        var chain = Promise.resolve();
+        fs.forEach(function(file, idx){
+          chain = chain.then(function(){
+            toast("⏳ 壓縮照片 " + (idx + 1) + " / " + fs.length + "…", "", 0);
+            return addPendingImage(file, ctx.dir, (ctx.base ? ctx.base() : "photo") + "-g", f.maxW || 2000).then(function(p){ list.push({src:p, caption:{}}); draw2(); });
+          });
+        });
+        return chain.then(function(){ if(fs.length){ changed(); toast("已加入 " + fs.length + " 張照片", "ok"); } });
+      }).catch(function(e){ toast("❌ " + e.message, "bad"); });
+    }});
+    draw2();
+    [label, grid, add, hint].forEach(function(n){ if(n) box.appendChild(n); });
+  }
+  else if(f.t === "list"){
+    if(!Array.isArray(obj[f.k])) obj[f.k] = [];
+    var arr = obj[f.k];
+    var holder = el("div", {class:"sublist"});
+    var draw3 = function(){
+      holder.innerHTML = "";
+      arr.forEach(function(item, i){
+        var mv = function(d){ return function(){ var j = i + d; if(j < 0 || j >= arr.length) return; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; draw3(); changed(); }; };
+        holder.appendChild(el("div", {class:"subitem"}, [
+          el("div", {class:"subbar"}, [el("b", {text:(f.itemName || "項目") + " " + (i + 1)}), el("div", {}, [
+            el("button", {class:"btn sm icon", type:"button", text:"↑", onclick: mv(-1)}), " ",
+            el("button", {class:"btn sm icon", type:"button", text:"↓", onclick: mv(1)}), " ",
+            el("button", {class:"btn sm icon danger", type:"button", text:"✕", onclick:function(){ arr.splice(i, 1); draw3(); changed(); }}),
+          ])]),
+          buildFields(item, f.fields, ctx)
+        ]));
+      });
+    };
+    draw3();
+    var addBtn = el("button", {class:"btn sm", type:"button", text:"＋ 新增" + (f.itemName || ""), onclick:function(){ arr.push(f.blank()); draw3(); changed(); }});
+    [label, hint, holder, addBtn].forEach(function(n){ if(n) box.appendChild(n); });
+  }
+  return box;
+}
+
+/* ═════════════════════════ 畫面 ═════════════════════════ */
+function renderTabs(){
+  var t = $("tabs"); t.innerHTML = "";
+  var defs = Object.keys(COLS).map(function(k){ return [k, COLS[k].icon + "  " + COLS[k].name]; }).concat([["site", "✏️  網站文字"]]);
+  var chg = changedFiles();
+  defs.forEach(function(d){
+    t.appendChild(el("button", {class:"tab" + (TAB === d[0] ? " active" : ""), onclick:function(){ TAB = d[0]; renderTabs(); renderContent(); window.scrollTo(0, 0); }},
+      [el("span", {text:d[1]}), chg.indexOf(d[0]) > -1 ? el("span", {class:"dot", title:"有未發布的變更"}) : null]));
+  });
+}
+
+function updateStatus(){
+  var chg = changedFiles();
+  var s = $("status");
+  if(!chg.length){ s.textContent = "✓ 已同步，網站是最新的"; s.className = "status"; }
+  else {
+    var refs = collectImages.apply(null, FILES.map(function(f){ return DATA[f]; }));
+    var n = Object.keys(refs).filter(function(p){ return PENDING[p]; }).length;
+    s.textContent = "尚未發布：" + chg.map(function(f){ return f === "site" ? "網站文字" : COLS[f].name; }).join("、") + (n ? "（+" + n + " 張新圖片）" : "");
+    s.className = "status dirty";
+  }
+  $("publishBtn").disabled = !chg.length;
+  $("discardBtn").disabled = !chg.length;
+}
+function markChanged(){ updateStatus(); renderTabs(); }
+
+function renderContent(){
+  var c = $("content"); c.innerHTML = "";
+  if(TAB === "site") return renderSite(c);
+  var col = COLS[TAB], list = DATA[TAB] || [];
+  var origMap = {};
+  try{ JSON.parse(ORIG[TAB]).forEach(function(x){ origMap[x.id] = json(x); }); }catch(e){}
+
+  c.appendChild(el("div", {class:"head"}, [
+    el("h2", {}, [col.name, el("small", {text: list.length + " 筆（顯示中 " + list.filter(function(x){ return x.visible !== false; }).length + "）"})]),
+    el("button", {class:"btn primary", text:"＋ 新增" + col.name, onclick:function(){ openEditor(TAB, -1); }})
+  ]));
+  c.appendChild(el("div", {class:"desc", text:col.desc}));
+  if(!list.length){ c.appendChild(el("div", {class:"empty", text:"還沒有資料，按右上角新增"})); return; }
+
+  var rows = el("div", {class:"rows"});
+  list.forEach(function(it, i){
+    var title = col.isCert ? it.name : tw(it.title);
+    var sub = col.isCert ? (it.period || "") : [tw(it.badge), it.link || (TAB === "travel" ? "（內建旅遊頁）" : "（無連結）")].filter(Boolean).join(" · ");
+    var th = col.isCert ? el("div", {class:"th icon", text: it.icon || "🏅"})
+      : el("div", {class:"th"}, [it.image ? imgEl(it.image) : document.createTextNode(it.icon || "✨")]);
+    var isChanged = origMap[it.id] !== json(it);
+    var mv = function(d){ return function(){ var j = i + d; if(j < 0 || j >= list.length) return; var t = list[i]; list[i] = list[j]; list[j] = t; markChanged(); renderContent(); }; };
+    var eye = el("button", {class:"btn sm icon", title: it.visible === false ? "目前隱藏，點一下顯示" : "目前顯示，點一下隱藏", text: it.visible === false ? "🙈" : "👁", onclick:function(){ it.visible = it.visible === false; markChanged(); renderContent(); }});
+    rows.appendChild(el("div", {class:"rowi" + (it.visible === false ? " off" : "")}, [
+      th,
+      el("div", {class:"info", onclick:function(){ openEditor(TAB, i); }}, [
+        el("div", {class:"t"}, [title || "（未命名）", it.visible === false ? el("span", {class:"pill hid", text:"隱藏中"}) : null, isChanged ? el("span", {class:"pill chg", text:"未發布"}) : null]),
+        el("div", {class:"m", text: sub})
+      ]),
+      el("div", {class:"acts"}, [
+        eye,
+        el("button", {class:"btn sm icon", title:"往上", text:"↑", disabled: i === 0, onclick: mv(-1)}),
+        el("button", {class:"btn sm icon", title:"往下", text:"↓", disabled: i === list.length - 1, onclick: mv(1)}),
+        el("button", {class:"btn sm", text:"編輯", onclick:function(){ openEditor(TAB, i); }}),
+        el("button", {class:"btn sm danger", text:"刪除", onclick:function(){
+          ask("確定要刪除「" + (title || "未命名") + "」嗎？\n（按「發布」之前都還能用「放棄變更」救回來）", "刪除", true).then(function(ok){
+            if(!ok) return; list.splice(i, 1); markChanged(); renderContent();
+          });
+        }}),
+      ])
+    ]));
+  });
+  c.appendChild(rows);
+}
+
+function renderSite(c){
+  c.appendChild(el("div", {class:"head"}, [el("h2", {text:"網站文字"})]));
+  c.appendChild(el("div", {class:"desc", text:"首頁的大頭照、自我介紹、標籤、社群連結、關於我、頁尾。改完直接按右上角「發布到網站」。"}));
+  var card = el("div", {style:"background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.4rem;"});
+  card.appendChild(buildFields(DATA.site, SITE_FIELDS, {dir:"assets/img/profile", base:function(){ return "photo"; }, onChange: markChanged}));
+  c.appendChild(card);
+}
+
+function openEditor(name, idx){
+  var col = COLS[name], isNew = idx < 0;
+  var work = isNew ? col.blank() : clone(DATA[name][idx]);
+  var dim = el("div", {class:"dim"}), dr;
+  var close = function(){ dim.remove(); dr.remove(); document.removeEventListener("keydown", esc); };
+  var esc = function(e){ if(e.key === "Escape") close(); };
+  var apply = function(){
+    var title = col.isCert ? work.name : tw(work.title);
+    if(!title){ toast("請先填「" + (col.isCert ? "證照名稱" : "標題（繁中）") + "」", "bad"); return; }
+    work.id = slug(work.id) === "img" ? newId(name) : slug(work.id);
+    var dup = DATA[name].some(function(x, j){ return x.id === work.id && j !== idx; });
+    if(dup){ toast("代碼「" + work.id + "」已經有人用了，換一個", "bad"); return; }
+    if(isNew) DATA[name].push(work); else DATA[name][idx] = work;
+    close(); markChanged(); renderContent();
+    toast("已套用（還沒上線），全部改完按右上角「發布到網站」", "ok", 4000);
+  };
+  dr = el("div", {class:"drawer"}, [
+    el("div", {class:"drawer-head"}, [
+      el("h3", {text: (isNew ? "新增" : "編輯") + col.name}),
+      el("button", {class:"btn", text:"取消", onclick: close}),
+      el("button", {class:"btn primary", text:"套用", onclick: apply}),
+    ]),
+    el("div", {class:"drawer-body"}, [buildFields(work, col.fields, {
+      dir: col.dir,
+      base: function(){ return work.id || name; },
+      onChange: function(){}
+    })])
+  ]);
+  dim.addEventListener("click", close);
+  document.addEventListener("keydown", esc);
+  document.body.appendChild(dim); document.body.appendChild(dr);
+}
+
+/* ═════════════════════════ 啟動 ═════════════════════════ */
+function showApp(){
+  $("loginView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+  $("repoLabel").textContent = CFG.owner + "/" + CFG.repo + " · " + CFG.branch;
+  $("repoLink").href = "https://github.com/" + CFG.owner + "/" + CFG.repo;
+  loadAll().catch(function(e){
+    $("content").innerHTML = "";
+    $("content").appendChild(el("div", {class:"empty"}, ["載入失敗：" + e.message, el("br"), el("br"),
+      el("button", {class:"btn", text:"重新登入", onclick: logout})]));
+  });
+}
+function showLogin(msg){
+  $("appView").classList.add("hidden");
+  $("loginView").classList.remove("hidden");
+  if(CFG){ $("cfgOwner").value = CFG.owner; $("cfgRepo").value = CFG.repo; $("cfgBranch").value = CFG.branch; }
+  $("loginErr").textContent = msg || "";
+}
+function logout(){
+  try{ localStorage.removeItem(STORE_KEY); sessionStorage.removeItem(STORE_KEY); }catch(e){}
+  CFG = CFG ? {owner:CFG.owner, repo:CFG.repo, branch:CFG.branch, token:""} : null;
+  showLogin();
+}
+
+$("loginBtn").addEventListener("click", function(){
+  var cfg = {owner:$("cfgOwner").value.trim(), repo:$("cfgRepo").value.trim(), branch:$("cfgBranch").value.trim() || "main", token:$("cfgToken").value.trim()};
+  if(!cfg.owner || !cfg.repo || !cfg.token){ $("loginErr").textContent = "帳號、Repo、Token 都要填"; return; }
+  $("loginBtn").disabled = true; $("loginErr").textContent = "";
+  CFG = cfg;
+  gh("").then(function(repo){
+    if(repo.permissions && !repo.permissions.push) throw new Error("這把 Token 沒有寫入權限（Contents 要設 Read and write）");
+    try{
+      var s = JSON.stringify(cfg);
+      if($("cfgRemember").checked) localStorage.setItem(STORE_KEY, s); else sessionStorage.setItem(STORE_KEY, s);
+    }catch(e){}
+    $("cfgToken").value = "";
+    showApp();
+  }).catch(function(e){ $("loginErr").textContent = e.message; }).then(function(){ $("loginBtn").disabled = false; });
+});
+$("cfgToken").addEventListener("keydown", function(e){ if(e.key === "Enter") $("loginBtn").click(); });
+$("logoutBtn").addEventListener("click", function(){
+  (changedFiles().length ? ask("還有沒發布的變更，登出會全部丟掉。確定嗎？", "登出", true) : Promise.resolve(true)).then(function(ok){ if(ok) logout(); });
+});
+$("reloadBtn").addEventListener("click", function(){
+  (changedFiles().length ? ask("重新載入會丟掉還沒發布的變更。確定嗎？", "重新載入", true) : Promise.resolve(true)).then(function(ok){ if(ok) loadAll().catch(function(e){ toast("❌ " + e.message, "bad"); }); });
+});
+$("discardBtn").addEventListener("click", function(){
+  ask("要放棄所有還沒發布的變更，回到網站目前的內容嗎？", "放棄變更", true).then(function(ok){
+    if(!ok) return;
+    FILES.forEach(function(f){ DATA[f] = JSON.parse(ORIG[f]); });
+    PENDING = {};
+    updateStatus(); renderTabs(); renderContent();
+  });
+});
+$("publishBtn").addEventListener("click", publish);
+window.addEventListener("beforeunload", function(e){ if(changedFiles().length){ e.preventDefault(); e.returnValue = ""; } });
+
+(function init(){
+  var saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(STORE_KEY) || sessionStorage.getItem(STORE_KEY) || "null"); }catch(e){}
+  if(saved && saved.token){ CFG = saved; showApp(); } else { CFG = saved; showLogin(); }
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+<meta charset="UTF-8">
 <meta name="description" content="Ducky Huang｜Cloud Engineer & PM">
 <link rel="canonical" href="https://duckyit.com/">
 <meta property="og:type" content="website">
@@ -11,7 +12,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ducky Huang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -298,6 +298,12 @@ nav{display:flex;flex-direction:column;gap:2px;}
   .card-footer{flex-direction:column;align-items:flex-start;gap:12px;}
   .card-link{width:100%;justify-content:center;}
 }
+
+/* ── 後台資料化後新增 ── */
+.card-link.disabled{opacity:.45;pointer-events:none;}
+a.cert-item{text-decoration:none;transition:border-color .15s;}
+a.cert-item:hover{border-color:var(--gold-mid);}
+.hero-photo img{position:relative;z-index:1;}
 </style>
 </head>
 <body>
@@ -313,10 +319,9 @@ nav{display:flex;flex-direction:column;gap:2px;}
   <button class="sidebar-close" id="sidebarClose" aria-label="Close">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <div class="logo">D<span>.</span></div>
-  <div class="logo-sub">Ducky Huang</div>
+  <div class="logo" id="logo">D<span>.</span></div>
+  <div class="logo-sub" id="logoSub">Ducky Huang</div>
 
-  <!-- 語言切換器 -->
   <div class="lang-box">
     <div class="lang-label">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
@@ -339,351 +344,53 @@ nav{display:flex;flex-direction:column;gap:2px;}
     <a class="nav-link" href="#travel" data-i18n="nav_travel">旅遊分享</a>
     <a class="nav-link" href="#about" data-i18n="nav_about">關於我</a>
   </nav>
-  <div class="sidebar-footer">
-    <a class="social-link" href="mailto:bb25379@yahoo.com.tw">
-      <div class="social-icon">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-      </div>
-      <span>Email</span>
-    </a>
-    <a class="social-link" href="https://www.linkedin.com/in/ducky-huang" target="_blank">
-      <div class="social-icon">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zm2-6a2 2 0 110 4 2 2 0 010-4z"/></svg>
-      </div>
-      <span>LinkedIn</span>
-    </a>
-    <a class="social-link" href="https://github.com/bb25379" target="_blank">
-      <div class="social-icon">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-      </div>
-      <span>GitHub</span>
-    </a>
-    <a class="social-link" href="https://ithelp.ithome.com.tw/users/20172743" target="_blank">
-      <div class="social-icon">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-      </div>
-      <span data-i18n="social_ithome">iThome 鐵人賽</span>
-    </a>
-  </div>
+  <div class="sidebar-footer" id="socialLinks"></div>
 </aside>
 
-<!-- ══ MAIN ══ -->
+<!-- ══ MAIN ══（內容由 data/*.json 產生，請用 /admin 後台修改）══ -->
 <main class="main">
 
-  <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-photo">
-      <!-- 替換照片：<img src="photo.jpg" alt="Ducky"> -->
-      <img src="photo.jpg" alt="Ducky">
-      <!-- <div class="hero-photo-placeholder">D</div> -->
+      <img id="heroPhoto" alt="Ducky" style="display:none" onload="this.style.display='block'">
       <div class="hero-ring"></div>
     </div>
     <div class="hero-text">
-      <div class="hero-title" data-i18n="hero_title">雲端架構 &amp; 專案管理 · 台灣</div>
-      <h1 class="hero-name">Huang <em>Ducky</em></h1>
-      <p class="hero-bio" data-i18n="hero_bio">
-        熱愛技術與分享的雲端工程師/專案經理，專注於 Cloud、DevOps、專案管理等，對世界充滿好奇心，
-        喜歡把複雜的概念轉化成有趣、實用的作品與工具。
-      </p>
-      <div class="hero-tags">
-        <span class="tag" data-i18n="tag_cloud">雲端架構</span>
-        <span class="tag" data-i18n="tag_network">CDN/DNS/Networking</span>
-        <span class="tag" data-i18n="tag_pm">專案管理</span>
-        <span class="tag" data-i18n="tag_award">iThome 鐵人賽得獎</span>
-      </div>
-
-      <!-- 證照展示 -->
-      <div class="cert-bar">
-        <div class="cert-item">
-          <span class="cert-icon">🏅</span>
-          AWS Certified Solutions Architect
-          <span class="cert-issued">· 2024-2027</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-icon">🏅</span>
-          Professional Cloud Architect Certification
-          <span class="cert-issued">· 2024-2027</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-icon">🏅</span>
-          CKA: Certified Kubernetes Administrator
-          <span class="cert-issued">· 2024-2026</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-icon">🏅</span>
-          AWS Certified Advanced Networking – Specialty
-          <span class="cert-issued">· 2025-2028</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-icon">🏅</span>
-          Certified ScrumMaster (CSM)
-          <span class="cert-issued">· 2025-2027</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-icon">🏅</span>
-          Project Management Professional (PMP)
-          <span class="cert-issued">· 2026-2029</span>
-        </div>
-        <!-- 依實際證照更新 -->
-      </div>
+      <div class="hero-title" id="heroTitle"></div>
+      <h1 class="hero-name" id="heroName"></h1>
+      <p class="hero-bio" id="heroBio"></p>
+      <div class="hero-tags" id="heroTags"></div>
+      <div class="cert-bar" id="certBar"></div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
   <section class="section" id="projects">
     <div class="section-header">
       <h2 class="section-title" data-i18n="projects_title">我的作品</h2>
       <div class="section-line"></div>
-      <span class="section-count" data-i18n="projects_count">4 Projects</span>
+      <span class="section-count" id="projectsCount"></span>
     </div>
-    <div class="grid">
-
-      <!-- CARD 1: SSL 遊戲 -->
-      <div class="card">
-        <div class="card-thumb">
-          <img
-            src="ssl-cover.webp"
-            loading="lazy" 
-            decoding="async"
-            alt="SSL 業務大亨"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="thumb-placeholder" style="display:none;">
-            <div class="thumb-icon">🎮</div>
-            <div class="thumb-label">SSL</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <span class="card-badge" data-i18n="badge_game">互動遊戲</span>
-          <h3 class="card-title" data-i18n="ssl_title">SSL 業務大亨</h3>
-          <p class="card-desc" data-i18n="ssl_desc">以輕鬆遊戲的方式認識 SSL 憑證業務與銷售邏輯。在模擬情境中挑戰業績目標，邊玩邊學SSL類型概念。</p>
-          <div class="card-footer">
-            <span class="card-meta">Web Game · SSL</span>
-            <a class="card-link" href="https://bb25379.github.io/SSL-game/" target="_blank">
-              <span data-i18n="link_play">去遊玩</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 2: 人生里程碑 PPT -->
-      <div class="card">
-        <div class="card-thumb">
-          <img
-            src="milestone-cover.webp"
-            loading="lazy" 
-            decoding="async"
-            alt="人生里程碑 PPT"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="thumb-placeholder" style="display:none;">
-            <div class="thumb-icon">📋</div>
-            <div class="thumb-label">PPT</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <span class="card-badge" data-i18n="badge_design">設計工具</span>
-          <h3 class="card-title" data-i18n="milestone_title">人生里程碑 PPT</h3>
-          <p class="card-desc" data-i18n="milestone_desc">10 種風格的「人生里程碑」 PowerPoint 範本產生器，涵蓋深色藝術、北歐極簡、遊戲通關等主題，適合作為個人紀錄或是在 LinkedIn 分享個人成長歷程。</p>
-          <div class="card-footer">
-            <span class="card-meta">10 Editions · Age 20–32</span>
-            <a class="card-link" href="milestone.html" target="_blank">
-              <span data-i18n="link_download">去下載</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 3: iThome 鐵人賽 -->
-      <div class="card">
-        <div class="card-thumb">
-          <img
-            src="ithome-cover.webp"
-            loading="lazy" 
-            decoding="async"
-            alt="iThome"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="thumb-placeholder">
-            <div class="thumb-icon">🏆</div>
-            <div class="thumb-label">iThome</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <span class="card-badge" data-i18n="badge_article">技術文章</span>
-          <h3 class="card-title" data-i18n="ithome_title">iThome 鐵人賽作品</h3>
-          <p class="card-desc" data-i18n="ithome_desc">於2025年參加 iThome 鐵人賽的 30 天系列文章比賽，寫下這篇「從一個網站的誕生，看懂 AWS 架構與自動化的全流程！」，深入淺出地分享雲端與 DevOps 實戰經驗，獲得本屆【Build on AWS組】優選肯定。</p>
-          <div class="card-footer">
-            <span class="card-meta" data-i18n="ithome_meta">30 篇 · 2025鐵人賽文章</span>
-            <a class="card-link" href="https://ithelp.ithome.com.tw/users/20172743/ironman/8243" target="_blank">
-              <span data-i18n="link_view">去看看</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 4: 其他專案 -->
-      <div class="card">
-        <div class="card-thumb">
-          <div class="thumb-placeholder">
-            <div class="thumb-icon">🏗</div>
-            <div class="thumb-label">Coming Soon</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <span class="card-badge" data-i18n="badge_infra">基礎建設</span>
-          <h3 class="card-title" data-i18n="other_title">其他專案</h3>
-          <p class="card-desc" data-i18n="other_desc">等待更新中</p>
-          <div class="card-footer">
-            <span class="card-meta" data-i18n="other_meta">規劃中</span>
-            <a class="card-link">
-              <span data-i18n="link_view">去看看</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <div class="grid" id="projectsGrid"></div>
   </section>
 
-  <!-- ══ 開發工具 TOOLS ══ -->
   <section class="section" id="tools">
     <div class="section-header">
       <h2 class="section-title" data-i18n="tools_title">開發工具</h2>
       <div class="section-line"></div>
-      <span class="section-count" data-i18n="tools_count">2 Tools</span>
+      <span class="section-count" id="toolsCount"></span>
     </div>
-    <div class="grid">
-
-      <!-- TOOL 1: PicMark -->
-      <div class="card">
-        <div class="card-thumb">
-          <img
-            src="picmark-cover.jpg"
-            loading="lazy" 
-            decoding="async"
-            alt="PicMark"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="thumb-placeholder" style="display:none;">
-            <div class="thumb-icon">🎯</div>
-            <div class="thumb-label">PicMark</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <span class="card-badge" data-i18n="badge_tool">實用工具</span>
-          <h3 class="card-title" data-i18n="picmark_title">PicMark 圖片快捷標記</h3>
-          <p class="card-desc" data-i18n="picmark_desc">純瀏覽器的圖片標記與標註工具，支援數字標記與文字標註，適合製作教學截圖、操作步驟說明或問題回報。免安裝、開啟即用，支援多國語言。</p>
-          <div class="card-footer">
-            <span class="card-meta" data-i18n="picmark_meta">Web Tool · 標記 / 標註</span>
-            <a class="card-link" href="marker.html" target="_blank">
-              <span data-i18n="link_use">去使用</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- TOOL 2: 會議時段預約系統 -->
-      <div class="card">
-        <div class="card-thumb">
-          <img
-            src="meeting-cover.webp"
-            loading="lazy" 
-            decoding="async"
-            alt="會議時段預約系統"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="thumb-placeholder" style="display:none;">
-            <div class="thumb-icon">🗓</div>
-            <div class="thumb-label">Meeting</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <span class="card-badge" data-i18n="badge_tool">實用工具</span>
-          <h3 class="card-title" data-i18n="meeting_title">會議時段預約系統</h3>
-          <p class="card-desc" data-i18n="meeting_desc">找出多人都有空的開會時間。主辦人開一場調查並拿到 32 碼代碼，參與者點格子選有空的時段，系統即時算出交集、列出誰還沒填，並一鍵建立 Google 日曆邀請。這裡是公開展示版，資料只存在你的瀏覽器裡。</p>
-          <div class="card-footer">
-            <span class="card-meta" data-i18n="meeting_meta">Web Tool · 時段交集</span>
-            <a class="card-link" href="meeting.html" target="_blank">
-              <span data-i18n="link_use">去使用</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- TOOL 3: Prompt 儲存集 -->
-      <div class="card">
-        <div class="card-thumb">
-          <img
-            src="prompt-cover.webp"
-            loading="lazy" 
-            decoding="async"
-            alt="Prompt 儲存系統"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="thumb-placeholder" style="display:none;">
-            <div class="thumb-icon">💬</div>
-            <div class="thumb-label">Prompt</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <span class="card-badge" data-i18n="badge_tool">實用工具</span>
-          <h3 class="card-title" data-i18n="prompt_title">Prompt 儲存系統</h3>
-          <p class="card-desc" data-i18n="prompt_desc">收藏與管理常用的 AI Prompt，簡易註冊登入後即可新增、編輯、一鍵複製，每則 Prompt 可加上 emoji 圖示與用途說明，並設定 Private 或 Public 分享給其他人瀏覽。</p>
-          <div class="card-footer">
-            <span class="card-meta" data-i18n="prompt_meta">Web Tool · Prompt 分享/資料庫</span>
-            <a class="card-link" href="prompt.html" target="_blank">
-              <span data-i18n="link_use">去使用</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      
-      <!-- 未來新工具：複製上方 card 區塊即可新增 -->
-
-    </div>
+    <div class="grid" id="toolsGrid"></div>
   </section>
 
-  <!-- ══ 旅遊分享 TRAVEL ══ -->
   <section class="section" id="travel">
     <div class="section-header">
       <h2 class="section-title" data-i18n="travel_title">旅遊分享</h2>
       <div class="section-line"></div>
-      <span class="section-count" data-i18n="travel_count">1 Post</span>
+      <span class="section-count" id="travelCount"></span>
     </div>
-    <div class="grid">
-
-      <!-- TRAVEL 1: Trip 1 -->
-      <div class="card">
-        <div class="card-thumb">
-          <img
-            src="trip-1-cover.jpg"
-            alt="旅遊分享"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="thumb-placeholder" style="display:none;">
-            <div class="thumb-icon">✈️</div>
-            <div class="thumb-label">Travel</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <span class="card-badge" data-i18n="badge_travel">旅行足跡</span>
-          <h3 class="card-title" data-i18n="trip1_title">旅遊分享 - 大阪&京都&奈良&神戶 5日</h3>
-          <p class="card-desc" data-i18n="trip1_desc">旅程規劃分享，第一次去京都跟奈良，並且是盂蘭盆節期間呢～</p>
-          <div class="card-footer">
-            <span class="card-meta" data-i18n="trip1_meta">Travel Log · 景點紀錄</span>
-            <a class="card-link" href="trip-1.html" target="_blank">
-              <span data-i18n="link_read">去閱讀</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <div class="grid" id="travelGrid"></div>
   </section>
 
-  <!-- ABOUT -->
   <section class="section" id="about">
     <div class="section-header">
       <h2 class="section-title" data-i18n="about_title">關於我</h2>
@@ -692,388 +399,173 @@ nav{display:flex;flex-direction:column;gap:2px;}
     <div class="about-grid">
       <div class="about-block">
         <div class="about-block-title" data-i18n="about_tech">技術專長 Technical Expertise</div>
-        <div class="skill-row">
-          <span class="skill-tag">AWS</span>
-          <span class="skill-tag">Google Cloud</span>
-          <span class="skill-tag">Azure</span>
-          <span class="skill-tag">Ali Cloud</span>
-          <span class="skill-tag">Tencent Cloud</span>
-          <span class="skill-tag">Haiwei Cloud</span>
-          <span class="skill-tag">Akamai</span>
-          <span class="skill-tag">Imperva</span>
-          <span class="skill-tag">Kubernetes</span>
-          <span class="skill-tag">CI/CD</span>
-          <span class="skill-tag">Shell Script</span>
-          <span class="skill-tag">GitHub Actions</span>
-          <span class="skill-tag">Scrum Master</span>
-        </div>
+        <div class="skill-row" id="techSkills"></div>
       </div>
       <div class="about-block row-span2">
         <div class="about-block-title" data-i18n="about_exp">工作經歷 Professional Experience</div>
-        <div class="exp-item">
-          <div class="exp-role" data-i18n="role_pm">Project Manager</div>
-          <div class="exp-place" data-i18n="place_pm">GAIA INFORMATION TECHNOLOGY · 2025 – Present</div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-role" data-i18n="role_ce">Cloud Engineer</div>
-          <div class="exp-place">GAIA INFORMATION TECHNOLOGY · 2023 – 2025</div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-role" data-i18n="role_mm">Middle Management</div>
-          <div class="exp-place" data-i18n="place_mm">Food manufacturing industry · 2017 – 2023</div>
-        </div>
+        <div id="experience"></div>
       </div>
       <div class="about-block">
-        <div class="about-block-title" data-i18n="about_multi">跨領域技術專長/興趣 Multidisciplinary Skills & Interests</div>
-        <div class="skill-row">
-          <span class="skill-tag">Web Design</span>
-          <span class="skill-tag">Computer Hardware Maintenance</span>
-          <span class="skill-tag">Lean Management</span>
-          <span class="skill-tag">Digital Illustration</span>
-          <span class="skill-tag">Car Maintenance</span>
-          <span class="skill-tag">Motorcycle Maintenance</span>
-          <span class="skill-tag">Professional Baking</span>
-        </div>
+        <div class="about-block-title" data-i18n="about_multi">跨領域技術專長/興趣</div>
+        <div class="skill-row" id="multiSkills"></div>
       </div>
       <div class="about-block">
         <div class="about-block-title" data-i18n="about_edu">學歷與證照 Education & Certifications</div>
-        <div class="exp-item">
-          <div class="exp-role">AWS Certified Solutions Architect</div>
-          <div class="exp-place">2024-2027</div>
-          <div class="exp-role">AWS Certified Advanced Networking – Specialty</div>
-          <div class="exp-place">2025-2028</div>
-          <div class="exp-role">Professional Cloud Architect Certification</div>
-          <div class="exp-place">2024-2027</div>
-          <div class="exp-role">CKA: Certified Kubernetes Administrator</div>
-          <div class="exp-place">2024-2026</div>
-          <div class="exp-role">Certified ScrumMaster (CSM)</div>
-          <div class="exp-place">2025-2027</div>
-          <div class="exp-role">Project Management Professional (PMP)</div>
-          <div class="exp-place">2026-2029</div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-role" data-i18n="edu_univ">國立臺灣海洋大學 · 食品科學系</div>
-          <div class="exp-place">2012-2016</div>
-        </div>
+        <div id="education"></div>
       </div>
       <div class="about-block">
         <div class="about-block-title" data-i18n="about_updates">近期動態 Latest Updates</div>
-        <div class="exp-item">
-          <div class="exp-role" data-i18n="update1_role">人生里程碑 PPT 系列發布</div>
-          <div class="exp-place" data-i18n="update1_place">2026/03 · 10 種PPT模板</div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-role" data-i18n="update2_role">SSL 業務大亨遊戲上線</div>
-          <div class="exp-place" data-i18n="update2_place">2026/02 · Side Project</div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-role" data-i18n="update3_role">iThome 鐵人賽得獎</div>
-          <div class="exp-place" data-i18n="update3_place">2025/12 · 優選</div>
-        </div>
+        <div id="updates"></div>
       </div>
     </div>
   </section>
 
   <footer class="page-footer">
-    <p data-i18n="footer_text">© 2024 Ducky Huang · Built with care</p>
-    <p>
-      <a href="https://www.linkedin.com/in/ducky-huang" target="_blank">LinkedIn</a>
-      &ensp;·&ensp;
-      <a href="https://github.com/bb25379" target="_blank">GitHub</a>
-      &ensp;·&ensp;
-      <a href="https://ithelp.ithome.com.tw/users/20172743/ironman/8243" target="_blank">iThome</a>
-    </p>
+    <p id="footerText"></p>
+    <p id="footerLinks"></p>
   </footer>
 
 </main>
 
 <script>
-/* ══════════ i18n 翻譯字典 ══════════ */
-var I18N = {
-  "zh-TW":{
-    lang_label:"語言",
-    nav_home:"首頁", nav_projects:"我的作品", nav_tools:"開發工具", nav_travel:"旅遊分享", nav_about:"關於我",
-    social_ithome:"iThome 鐵人賽",
-    hero_title:"雲端架構 & 專案管理 · 台灣",
-    hero_bio:"熱愛技術與分享的雲端工程師/專案經理，專注於 Cloud、DevOps、專案管理等，對世界充滿好奇心，喜歡把複雜的概念轉化成有趣、實用的作品與工具。",
-    tag_cloud:"雲端架構", tag_network:"CDN/DNS/Networking", tag_pm:"專案管理", tag_award:"iThome 鐵人賽得獎",
-    projects_title:"我的作品", projects_count:"4 個作品",
-    badge_game:"互動遊戲", ssl_title:"SSL 業務大亨",
-    ssl_desc:"以輕鬆遊戲的方式認識 SSL 憑證業務與銷售邏輯。在模擬情境中挑戰業績目標，邊玩邊學 SSL 類型概念。",
-    link_play:"去遊玩",
-    badge_design:"設計工具", milestone_title:"人生里程碑 PPT",
-    milestone_desc:"10 種風格的「人生里程碑」PowerPoint 範本產生器，涵蓋深色藝術、北歐極簡、遊戲通關等主題，適合作為個人紀錄或在 LinkedIn 分享個人成長歷程。",
-    link_download:"去下載",
-    badge_article:"技術文章", ithome_title:"iThome 鐵人賽作品",
-    ithome_desc:"於 2025 年參加 iThome 鐵人賽的 30 天系列文章比賽，寫下這篇「從一個網站的誕生，看懂 AWS 架構與自動化的全流程！」，深入淺出地分享雲端與 DevOps 實戰經驗，獲得本屆【Build on AWS 組】優選肯定。",
-    ithome_meta:"30 篇 · 2025 鐵人賽文章", link_view:"去看看",
-    badge_infra:"基礎建設", other_title:"其他專案", other_desc:"等待更新中", other_meta:"規劃中",
-    tools_title:"開發工具", tools_count:"2 個工具",
-    badge_tool:"實用工具", picmark_title:"PicMark 圖片快捷標記",
-    picmark_desc:"純瀏覽器的圖片標記與標註工具，支援數字標記與文字標註，適合製作教學截圖、操作步驟說明或問題回報。免安裝、開啟即用，支援多國語言。",
-    picmark_meta:"Web Tool · 標記 / 標註", link_use:"去使用",
-    meeting_title:"會議時段預約系統",
-    meeting_desc:"找出多人都有空的開會時間。主辦人開一場調查並拿到 32 碼代碼，參與者點格子選有空的時段，系統即時算出交集、列出誰還沒填，並一鍵建立 Google 日曆邀請。這裡是公開展示版，資料只存在你的瀏覽器裡。",
-    meeting_meta:"Web Tool · 時段交集",
-    prompt_title:"Prompt 儲存系統",
-    prompt_desc:"收藏與管理常用的 AI Prompt，簡易註冊登入後即可新增、編輯、一鍵複製，每則 Prompt 可加上 emoji 圖示與用途說明，並設定 Private 或 Public 分享給其他人瀏覽。",
-    prompt_meta:"Web Tool · Prompt 共享",
-    travel_title:"旅遊分享", travel_count:"1 篇分享",
-    badge_travel:"旅行足跡", trip1_title:"旅遊分享 - 大阪&京都&奈良&神戶 5日",
-    trip1_desc:"旅程規劃分享，第一次去京都跟奈良，並且是盂蘭盆節期間呢～",
-    trip1_meta:"Travel Log · 景點紀錄", link_read:"去閱讀",
-    about_title:"關於我",
-    about_tech:"技術專長 Technical Expertise", about_exp:"工作經歷 Professional Experience",
-    about_multi:"跨領域技能與興趣 Multidisciplinary Skills & Interests",
-    about_edu:"學歷與證照 Education & Certifications", about_updates:"近期動態 Latest Updates",
-    role_pm:"專案經理", place_pm:"GAIA INFORMATION TECHNOLOGY · 2025 – 至今",
-    role_ce:"雲端工程師", role_mm:"中階主管", place_mm:"食品製造業 · 2017 – 2023",
-    edu_univ:"國立臺灣海洋大學 · 食品科學系",
-    update1_role:"人生里程碑 PPT 系列發布", update1_place:"2026/03 · 10 種 PPT 模板",
-    update2_role:"SSL 業務大亨遊戲上線", update2_place:"2026/02 · Side Project",
-    update3_role:"iThome 鐵人賽得獎", update3_place:"2025/12 · 優選",
-    footer_text:"© 2024 Ducky Huang · 用心打造"
-  },
-  "zh-CN":{
-    lang_label:"语言",
-    nav_home:"首页", nav_projects:"我的作品", nav_tools:"开发工具", nav_travel:"旅游分享", nav_about:"關於我",
-    social_ithome:"iThome 铁人赛",
-    hero_title:"云端架构 & 项目管理 · 台湾",
-    hero_bio:"热爱技术与分享的云端工程师/项目经理，专注于 Cloud、DevOps、项目管理等，对世界充满好奇心，喜欢把复杂的概念转化成有趣、实用的作品与工具。",
-    tag_cloud:"云端架构", tag_network:"CDN/DNS/Networking", tag_pm:"项目管理", tag_award:"iThome 铁人赛获奖",
-    projects_title:"我的作品", projects_count:"4 个作品",
-    badge_game:"互动游戏", ssl_title:"SSL 业务大亨",
-    ssl_desc:"以轻松游戏的方式认识 SSL 凭证业务与销售逻辑。在模拟情境中挑战业绩目标，边玩边学 SSL 类型概念。",
-    link_play:"去游玩",
-    badge_design:"设计工具", milestone_title:"人生里程碑 PPT",
-    milestone_desc:"10 种风格的「人生里程碑」PowerPoint 模板生成器，涵盖深色艺术、北欧极简、游戏通关等主题，适合作为个人记录或在 LinkedIn 分享个人成长历程。",
-    link_download:"去下载",
-    badge_article:"技术文章", ithome_title:"iThome 铁人赛作品",
-    ithome_desc:"于 2025 年参加 iThome 铁人赛的 30 天系列文章比赛，写下这篇「从一个网站的诞生，看懂 AWS 架构与自动化的全流程！」，深入浅出地分享云端与 DevOps 实战经验，获得本届【Build on AWS 组】优选肯定。",
-    ithome_meta:"30 篇 · 2025 铁人赛文章", link_view:"去看看",
-    badge_infra:"基础建设", other_title:"其他项目", other_desc:"等待更新中", other_meta:"规划中",
-    tools_title:"开发工具", tools_count:"2 个工具",
-    badge_tool:"实用工具", picmark_title:"PicMark 图片快捷标记",
-    picmark_desc:"纯浏览器的图片标记与标注工具，支持数字标记与文字标注，适合制作教学截图、操作步骤说明或问题反馈。免安装、打开即用，支持多国语言。",
-    picmark_meta:"Web Tool · 标记 / 标注", link_use:"去使用",
-    meeting_title:"会议时段预约系统",
-    meeting_desc:"找出多人都有空的开会时间。主办人开一场调查并拿到 32 码代码，参与者点格子选有空的时段，系统实时算出交集、列出谁还没填，并一键创建 Google 日历邀请。这里是公开演示版，数据只存在你的浏览器里。",
-    meeting_meta:"Web Tool · 时段交集",
-    prompt_title:"Prompt 存储系统",
-    prompt_desc:"收藏与管理常用的 AI Prompt，简单注册登录后即可新增、编辑、一键复制，每条 Prompt 可添加 emoji 图标与用途说明，并设置 Private 或 Public 分享给其他人浏览。",
-    prompt_meta:"Web Tool · Prompt 共享"
-    travel_title:"旅游分享", travel_count:"1 篇分享",
-    badge_travel:"旅行足迹", trip1_title:"旅游分享 - 大阪&京都&奈良&神户 5日游",
-    trip1_desc:"行程规划分享！第一次去京都和奈良，而且正好碰上了盂兰盆节呢～",
-    trip1_meta:"Travel Log · 景点纪录", link_read:"去阅读",
-    about_title:"关于我",
-    about_tech:"技术专长 Technical Expertise", about_exp:"工作经历 Professional Experience",
-    about_multi:"跨领域技能与兴趣 Multidisciplinary Skills & Interests",
-    about_edu:"学历与证照 Education & Certifications", about_updates:"近期动态 Latest Updates",
-    role_pm:"项目经理", place_pm:"GAIA INFORMATION TECHNOLOGY · 2025 – 至今",
-    role_ce:"云端工程师", role_mm:"中阶主管", place_mm:"食品制造业 · 2017 – 2023",
-    edu_univ:"台湾海洋大学 · 食品科学系",
-    update1_role:"人生里程碑 PPT 系列发布", update1_place:"2026/03 · 10 种 PPT 模板",
-    update2_role:"SSL 业务大亨游戏上线", update2_place:"2026/02 · Side Project",
-    update3_role:"iThome 铁人赛获奖", update3_place:"2025/12 · 优选",
-    footer_text:"© 2024 Ducky Huang · 用心打造"
-  },
-  "en":{
-    lang_label:"Language",
-    nav_home:"Home", nav_projects:"Projects", nav_tools:"Tools", nav_travel:"Travel", nav_about:"About",
-    social_ithome:"iThome Ironman",
-    hero_title:"Cloud Architecture & Project Management · Taiwan",
-    hero_bio:"A cloud engineer / project manager who loves technology and sharing knowledge, focusing on Cloud, DevOps and project management. Endlessly curious about the world, I enjoy turning complex concepts into fun, practical works and tools.",
-    tag_cloud:"Cloud Architecture", tag_network:"CDN/DNS/Networking", tag_pm:"Project Management", tag_award:"iThome Ironman Award",
-    projects_title:"Projects", projects_count:"4 Projects",
-    badge_game:"Interactive Game", ssl_title:"SSL Sales Tycoon",
-    ssl_desc:"Learn about the SSL certificate business and sales logic in a fun, game-based way. Take on sales targets in simulated scenarios and pick up SSL concepts as you play.",
-    link_play:"Play",
-    badge_design:"Design Tool", milestone_title:"Life Milestones PPT",
-    milestone_desc:"A generator for “Life Milestones” PowerPoint templates in 10 styles — from dark art and Nordic minimalism to game-clear themes. Perfect for personal records or sharing your growth journey on LinkedIn.",
-    link_download:"Download",
-    badge_article:"Tech Article", ithome_title:"iThome Ironman Series",
-    ithome_desc:"A 30-day article series for the 2025 iThome Ironman Contest: “From the Birth of a Website — Understanding AWS Architecture and Automation End-to-End.” An accessible deep dive into real-world Cloud and DevOps experience, honored with the Merit Award in the Build on AWS category.",
-    ithome_meta:"30 Articles · 2025 Contest", link_view:"View",
-    badge_infra:"Infrastructure", other_title:"More Projects", other_desc:"Coming soon", other_meta:"Planning",
-    tools_title:"Dev Tools", tools_count:"2 Tools",
-    badge_tool:"Utility", picmark_title:"PicMark Image Annotator",
-    picmark_desc:"A browser-based image marking and annotation tool supporting numbered markers and text labels. Great for tutorial screenshots, step-by-step guides or bug reports. No install needed, ready to use and multilingual.",
-    picmark_meta:"Web Tool · Mark / Annotate", link_use:"Open",
-    meeting_title:"Meeting Time Finder",
-    meeting_desc:"Find a slot that actually works for everyone. The organiser opens a poll and gets a 32-character code; participants click cells to mark when they are free, and the tool works out the overlap, shows who has not replied yet, and builds a Google Calendar invite in one click. This is the public demo — everything you enter stays in your own browser.",
-    meeting_meta:"Web Tool · Availability",
-    prompt_title:"Prompt Repository System",
-    prompt_desc:"Save and manage your frequently used AI prompts. Easily sign up and log in to add, edit, and copy with one click. Add emoji icons and descriptions to each prompt, and set them to Private or Public to share with others.",
-    prompt_meta:"Web Tool · Prompt Sharing",
-    travel_title:"Travel Sharing", travel_count:"1 Post",
-    badge_travel:"Footprints", trip1_title:"Travel Log – 5 Days in Osaka, Kyoto, Nara & Kobe",
-    trip1_desc:"Itinerary & reflections! It was my very first time visiting Kyoto and Nara, and it happened to be right during the Obon festival season~",
-    trip1_meta:"Travel Log · Memories", link_read:"Read",
-    about_title:"About Me",
-    about_tech:"Technical Expertise", about_exp:"Professional Experience",
-    about_multi:"Multidisciplinary Skills & Interests",
-    about_edu:"Education & Certifications", about_updates:"Latest Updates",
-    role_pm:"Project Manager", place_pm:"GAIA INFORMATION TECHNOLOGY · 2025 – Present",
-    role_ce:"Cloud Engineer", role_mm:"Middle Management", place_mm:"Food manufacturing industry · 2017 – 2023",
-    edu_univ:"National Taiwan Ocean University · Dept. of Food Science",
-    update1_role:"Launched Life Milestones PPT series", update1_place:"2026/03 · 10 PPT templates",
-    update2_role:"SSL Sales Tycoon game launched", update2_place:"2026/02 · Side Project",
-    update3_role:"Won iThome Ironman award", update3_place:"2025/12 · Merit Award",
-    footer_text:"© 2024 Ducky Huang · Built with care"
-  },
-  "ja":{
-    lang_label:"言語",
-    nav_home:"ホーム", nav_projects:"作品", nav_tools:"ツール", nav_travel:"旅行記", nav_about:"私について",
-    social_ithome:"iThome アイアンマン",
-    hero_title:"クラウドアーキテクチャ & プロジェクト管理 · 台湾",
-    hero_bio:"テクノロジーと知識の共有を愛するクラウドエンジニア／プロジェクトマネージャー。Cloud、DevOps、プロジェクト管理などを専門とし、世界への好奇心にあふれ、複雑な概念を楽しく実用的な作品やツールに変えることが好きです。",
-    tag_cloud:"クラウドアーキテクチャ", tag_network:"CDN/DNS/Networking", tag_pm:"プロジェクト管理", tag_award:"iThome アイアンマン受賞",
-    projects_title:"作品", projects_count:"4 作品",
-    badge_game:"インタラクティブゲーム", ssl_title:"SSL 営業大富豪",
-    ssl_desc:"楽しいゲーム形式で SSL 証明書のビジネスと販売ロジックを学べます。シミュレーション環境で売上目標に挑戦しながら、遊びながら SSL の種類や概念を身につけられます。",
-    link_play:"プレイする",
-    badge_design:"デザインツール", milestone_title:"人生のマイルストーン PPT",
-    milestone_desc:"ダークアート、北欧ミニマル、ゲームクリア風など 10 種類のスタイルを収録した「人生のマイルストーン」PowerPoint テンプレートジェネレーター。個人の記録や LinkedIn での成長ストーリーの共有に最適です。",
-    link_download:"ダウンロード",
-    badge_article:"技術記事", ithome_title:"iThome アイアンマン作品",
-    ithome_desc:"2025 年の iThome アイアンマンコンテストの 30 日連載に参加し、「一つのウェブサイトの誕生から AWS アーキテクチャと自動化の全プロセスを理解する！」を執筆。クラウドと DevOps の実践経験を分かりやすく共有し、【Build on AWS 部門】で優秀賞を受賞しました。",
-    ithome_meta:"全 30 記事 · 2025 コンテスト", link_view:"見てみる",
-    badge_infra:"インフラ", other_title:"その他のプロジェクト", other_desc:"更新予定", other_meta:"計画中",
-    tools_title:"開発ツール", tools_count:"2 ツール",
-    badge_tool:"便利ツール", picmark_title:"PicMark 画像マーキング",
-    picmark_desc:"ブラウザだけで使える画像マーキング＆注釈ツール。番号マーカーとテキスト注釈に対応し、チュートリアル用スクリーンショットや操作手順の説明、バグ報告に最適です。インストール不要、開いてすぐ使え、多言語対応。",
-    picmark_meta:"Web Tool · マーク / 注釈", link_use:"使ってみる",
-    meeting_title:"会議日程調整ツール",
-    meeting_desc:"全員が空いている時間を見つけるツール。主催者が調査を作成すると 32 桁のコードが発行され、参加者はマスをクリックして空き時間を選ぶだけ。重なりを即座に集計し、未回答者を表示し、Google カレンダーの招待もワンクリックで作成できます。こちらは公開デモ版で、入力した内容はご自身のブラウザ内にのみ保存されます。",
-    meeting_meta:"Web Tool · 空き時間",
-    prompt_title:"プロンプト保存システム",
-    prompt_desc:"よく使う AI プロンプトを保存・管理できます。簡単な会員登録・ログインで、追加、編集、ワンタップコピーが可能。各プロンプトには絵文字アイコンや用途の説明を設定でき、プライベート（Private）またはパブリック（Public）に設定して他のユーザーと共有することもできます。",
-    prompt_meta:"Web ツール · プロンプト共有",
-    travel_title:"旅行記", travel_count:"1 記事",
-    badge_travel:"旅行記", trip1_title:"旅行記 – 大阪・京都・奈良・神戸 5日間の旅",
-    trip1_desc:"旅のスケジュールと思い出の記録！初めての京都と奈良で、ちょうどお盆休みの時期に行ってきました～",
-    trip1_meta:"Travel Log · スポット記録", link_read:"読む",
-    about_title:"私について",
-    about_tech:"技術スキル Technical Expertise", about_exp:"職務経歴 Professional Experience",
-    about_multi:"分野横断スキル・興味 Multidisciplinary Skills & Interests",
-    about_edu:"学歴・資格 Education & Certifications", about_updates:"最新情報 Latest Updates",
-    role_pm:"プロジェクトマネージャー", place_pm:"GAIA INFORMATION TECHNOLOGY · 2025 – 現在",
-    role_ce:"クラウドエンジニア", role_mm:"中間管理職", place_mm:"食品製造業 · 2017 – 2023",
-    edu_univ:"国立台湾海洋大学 · 食品科学科",
-    update1_role:"人生のマイルストーン PPT シリーズを公開", update1_place:"2026/03 · PPT テンプレート 10 種",
-    update2_role:"SSL 営業大富豪ゲームを公開", update2_place:"2026/02 · サイドプロジェクト",
-    update3_role:"iThome アイアンマンで受賞", update3_place:"2025/12 · 優秀賞",
-    footer_text:"© 2024 Ducky Huang · 心を込めて制作"
-  },
-  "ko":{
-    lang_label:"언어",
-    nav_home:"홈", nav_projects:"작품", nav_tools:"도구", nav_travel:"여행 공유", nav_about:"소개",
-    social_ithome:"iThome 철인대회",
-    hero_title:"클라우드 아키텍처 & 프로젝트 관리 · 대만",
-    hero_bio:"기술과 지식 공유를 사랑하는 클라우드 엔지니어/프로젝트 매니저입니다. Cloud, DevOps, 프로젝트 관리 등에 집중하며, 세상에 대한 호기심이 가득하고 복잡한 개념을 재미있고 실용적인 작품과 도구로 만드는 것을 좋아합니다.",
-    tag_cloud:"클라우드 아키텍처", tag_network:"CDN/DNS/Networking", tag_pm:"프로젝트 관리", tag_award:"iThome 철인대회 수상",
-    projects_title:"작품", projects_count:"작품 4개",
-    badge_game:"인터랙티브 게임", ssl_title:"SSL 영업 대부",
-    ssl_desc:"가벼운 게임 방식으로 SSL 인증서 비즈니스와 영업 논리를 익힙니다. 시뮬레이션 상황에서 실적 목표에 도전하며 즐기면서 SSL 개념을 배웁니다.",
-    link_play:"플레이하기",
-    badge_design:"디자인 도구", milestone_title:"인생 마일스톤 PPT",
-    milestone_desc:"다크 아트, 북유럽 미니멀, 게임 클리어 등 10가지 스타일의 「인생 마일스톤」 PowerPoint 템플릿 생성기입니다. 개인 기록이나 LinkedIn에서 성장 스토리를 공유하기에 좋습니다.",
-    link_download:"다운로드",
-    badge_article:"기술 아티클", ithome_title:"iThome 철인대회 작품",
-    ithome_desc:"2025년 iThome 철인대회 30일 연재 대회에 참가해 「한 웹사이트의 탄생으로 보는 AWS 아키텍처와 자동화의 전 과정!」을 작성했습니다. 클라우드와 DevOps 실전 경험을 알기 쉽게 공유하여 【Build on AWS 부문】 우수상을 수상했습니다.",
-    ithome_meta:"30편 · 2025 대회", link_view:"보러가기",
-    badge_infra:"인프라", other_title:"기타 프로젝트", other_desc:"업데이트 예정", other_meta:"기획 중",
-    tools_title:"개발 도구", tools_count:"도구 2개",
-    badge_tool:"유용한 도구", picmark_title:"PicMark 이미지 마킹",
-    picmark_desc:"브라우저만으로 사용하는 이미지 마킹·주석 도구로, 숫자 마커와 텍스트 주석을 지원합니다. 튜토리얼 스크린샷, 조작 단계 설명, 버그 리포트에 적합합니다. 설치 없이 바로 사용 가능하며 다국어를 지원합니다.",
-    picmark_meta:"Web Tool · 마킹 / 주석", link_use:"사용하기",
-    meeting_title:"회의 시간 조정 도구",
-    meeting_desc:"모두가 가능한 회의 시간을 찾아주는 도구입니다. 주최자가 설문을 만들면 32자리 코드가 발급되고, 참가자는 칸을 클릭해 가능한 시간을 표시합니다. 겹치는 시간을 실시간으로 계산하고, 아직 응답하지 않은 사람을 보여주며, Google 캘린더 초대도 한 번에 만들 수 있습니다. 여기는 공개 데모 버전으로, 입력한 내용은 본인 브라우저에만 저장됩니다.",
-    meeting_meta:"Web Tool · 가능 시간",
-    prompt_title:"프롬프트 저장 시스템",
-    prompt_desc:"자주 사용하는 AI 프롬프트를 저장하고 관리하세요. 간단한 회원가입 및 로그인 후 추가, 수정, 원클릭 복사가 가능합니다. 각 프롬프트에 이모지 아이콘과 용도 설명을 추가할 수 있으며, 비공개(Private) 또는 공개(Public)로 설정하여 다른 사람과 공유할 수 있습니다.",
-    prompt_meta:"웹 툴 · 프롬프트 공유",
-    travel_title:"여행 공유", travel_count:"글 1개",
-    badge_travel:"여행 발자취", trip1_title:"여행 공유 – 오사카·교토·나라·고베 5일 여행",
-    trip1_desc:"일정 및 후기 공유! 처음 가보는 교토와 나라였는데, 마침 오봉(盂蘭盆節) 명절 기간에 다녀왔네요~",
-    trip1_meta:"Travel Log · 명소 기록", link_read:"읽기",
-    about_title:"저를 소개합니다",
-    about_tech:"기술 전문성 Technical Expertise", about_exp:"경력 Professional Experience",
-    about_multi:"다분야 역량 & 관심사 Multidisciplinary Skills & Interests",
-    about_edu:"학력 & 자격증 Education & Certifications", about_updates:"최근 소식 Latest Updates",
-    role_pm:"프로젝트 매니저", place_pm:"GAIA INFORMATION TECHNOLOGY · 2025 – 현재",
-    role_ce:"클라우드 엔지니어", role_mm:"중간 관리자", place_mm:"식품 제조업 · 2017 – 2023",
-    edu_univ:"국립 타이완 해양대학교 · 식품과학과",
-    update1_role:"인생 마일스톤 PPT 시리즈 출시", update1_place:"2026/03 · PPT 템플릿 10종",
-    update2_role:"SSL 영업 대부 게임 출시", update2_place:"2026/02 · 사이드 프로젝트",
-    update3_role:"iThome 철인대회 수상", update3_place:"2025/12 · 우수상",
-    footer_text:"© 2024 Ducky Huang · 정성껏 제작"
-  },
-  "es":{
-    lang_label:"Idioma",
-    nav_home:"Inicio", nav_projects:"Proyectos", nav_tools:"Herramientas", nav_travel:"Viajes", nav_about:"Sobre mí",
-    social_ithome:"iThome Ironman",
-    hero_title:"Arquitectura Cloud y Gestión de Proyectos · Taiwán",
-    hero_bio:"Ingeniero cloud y gestor de proyectos apasionado por la tecnología y por compartir conocimiento, centrado en Cloud, DevOps y gestión de proyectos. Con gran curiosidad por el mundo, me gusta convertir conceptos complejos en obras y herramientas divertidas y prácticas.",
-    tag_cloud:"Arquitectura Cloud", tag_network:"CDN/DNS/Networking", tag_pm:"Gestión de Proyectos", tag_award:"Premio iThome Ironman",
-    projects_title:"Proyectos", projects_count:"4 Proyectos",
-    badge_game:"Juego Interactivo", ssl_title:"SSL Magnate de Ventas",
-    ssl_desc:"Descubre el negocio de los certificados SSL y su lógica de ventas de forma divertida y jugable. Supera objetivos de ventas en escenarios simulados y aprende los conceptos de SSL mientras juegas.",
-    link_play:"Jugar",
-    badge_design:"Herramienta de Diseño", milestone_title:"PPT de Hitos de Vida",
-    milestone_desc:"Generador de plantillas PowerPoint de “Hitos de Vida” en 10 estilos, desde arte oscuro y minimalismo nórdico hasta temas tipo videojuego. Ideal para registros personales o para compartir tu crecimiento en LinkedIn.",
-    link_download:"Descargar",
-    badge_article:"Artículo Técnico", ithome_title:"Serie iThome Ironman",
-    ithome_desc:"Serie de 30 artículos para el concurso iThome Ironman 2025: “Desde el nacimiento de un sitio web: comprender la arquitectura de AWS y la automatización de principio a fin.” Una inmersión accesible en la experiencia real con Cloud y DevOps, galardonada con el Premio de Mérito en la categoría Build on AWS.",
-    ithome_meta:"30 artículos · Concurso 2025", link_view:"Ver",
-    badge_infra:"Infraestructura", other_title:"Más Proyectos", other_desc:"Próximamente", other_meta:"En preparación",
-    tools_title:"Herramientas", tools_count:"2 Herramientas",
-    badge_tool:"Utilidad", picmark_title:"PicMark Anotador de Imágenes",
-    picmark_desc:"Herramienta de marcado y anotación de imágenes basada en el navegador, con marcadores numerados y etiquetas de texto. Ideal para capturas de tutoriales, guías paso a paso o informes de errores. Sin instalación, lista para usar y multilingüe.",
-    picmark_meta:"Web Tool · Marcar / Anotar", link_use:"Usar",
-    meeting_title:"Buscador de Horarios de Reunión",
-    meeting_desc:"Encuentra un horario que funcione para todos. El organizador crea una encuesta y obtiene un código de 32 caracteres; los participantes hacen clic en las casillas para marcar su disponibilidad, y la herramienta calcula la coincidencia, muestra quién falta por responder y genera una invitación de Google Calendar con un clic. Esta es la demo pública: todo lo que introduzcas se queda en tu propio navegador.",
-    meeting_meta:"Web Tool · Disponibilidad",
-    prompt_title:"Sistema de Almacenamiento de Prompts",
-    prompt_desc:"Guarda y gestiona tus prompts de IA más utilizados. Regístrate e inicia sesión fácilmente para añadir, editar y copiar con un solo clic. Añade iconos emoji y descripciones a cada prompt, y configúralos como Privados o Públicos para compartirlos con los demás.",
-    prompt_meta:"Herramienta Web · Compartir Prompts",
-    travel_title:"Viajes", travel_count:"1 Publicación",
-    badge_travel:"Huellas", trip1_title:"Diarios de Viaje – 5 Días en Osaka, Kioto, Nara y Kobe",
-    trip1_desc:"¡Compartiendo el itinerario y la experiencia! Fue mi primera vez en Kioto y Nara, y coincidió justo con el festival de Obon~",
-    trip1_meta:"Travel Log · Recuerdos", link_read:"Leer",
-    about_title:"Sobre mí",
-    about_tech:"Experiencia Técnica", about_exp:"Experiencia Profesional",
-    about_multi:"Habilidades e Intereses Multidisciplinares",
-    about_edu:"Educación y Certificaciones", about_updates:"Novedades",
-    role_pm:"Gestor de Proyectos", place_pm:"GAIA INFORMATION TECHNOLOGY · 2025 – Actualidad",
-    role_ce:"Ingeniero Cloud", role_mm:"Mando Intermedio", place_mm:"Industria de fabricación de alimentos · 2017 – 2023",
-    edu_univ:"Universidad Nacional Oceánica de Taiwán · Ciencia de los Alimentos",
-    update1_role:"Lanzamiento de la serie PPT de Hitos de Vida", update1_place:"2026/03 · 10 plantillas PPT",
-    update2_role:"Juego SSL Magnate de Ventas publicado", update2_place:"2026/02 · Proyecto personal",
-    update3_role:"Premio en iThome Ironman", update3_place:"2025/12 · Premio de Mérito",
-    footer_text:"© 2024 Ducky Huang · Hecho con dedicación"
-  }
-};
+/* ══════════ 資料來源：data/*.json（由 /admin 後台維護）══════════ */
+var LANGS = ["zh-TW","zh-CN","en","ja","ko","es"];
+var LANG = "zh-TW", UI = {}, SITE = {}, PROJECTS = [], TOOLS = [], TRAVEL = [], CERTS = [];
 
-/* ══════════ 套用語言 ══════════ */
-function applyLang(lang){
-  var dict = I18N[lang] || I18N["zh-TW"];
-  document.querySelectorAll("[data-i18n]").forEach(function(el){
-    var key = el.getAttribute("data-i18n");
-    if(dict[key] !== undefined) el.textContent = dict[key];
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
   });
-  document.documentElement.setAttribute("lang", lang);
-  var sel = document.getElementById("langSelect");
-  if(sel) sel.value = lang;
-  try{ localStorage.setItem("ducky_lang", lang); }catch(e){}
+}
+/* 多語欄位：{ "zh-TW": "...", "en": "..." } → 取目前語言，沒有就退回繁中 */
+function tr(v){
+  if(v == null) return "";
+  if(typeof v === "string") return v;
+  return v[LANG] || v["zh-TW"] || "";
+}
+function ui(key, n){
+  var d = UI[LANG] || {}, z = UI["zh-TW"] || {};
+  var s = (n === 1 && d[key + "_one"]) || d[key] || z[key] || "";
+  return n == null ? s : s.replace("{n}", n);
+}
+function visible(list){ return (list || []).filter(function(x){ return x.visible !== false; }); }
+
+var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+
+function cardHTML(it, kind){
+  var title = tr(it.title);
+  var img = it.image
+    ? '<img src="' + esc(it.image) + '" loading="lazy" decoding="async" alt="' + esc(title) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
+    : "";
+  var ph = '<div class="thumb-placeholder"' + (it.image ? ' style="display:none;"' : "") + '>' +
+           '<div class="thumb-icon">' + esc(it.icon || "✨") + '</div>' +
+           '<div class="thumb-label">' + esc(it.thumbLabel || "") + '</div></div>';
+  var href = it.link || "";
+  if(!href && kind === "travel" && (tr(it.body) || (it.gallery && it.gallery.length))){
+    href = "travel.html?id=" + encodeURIComponent(it.id);
+  }
+  var target = (href && it.newTab !== false) ? ' target="_blank" rel="noopener"' : "";
+  var link = '<a class="card-link' + (href ? "" : " disabled") + '"' + (href ? ' href="' + esc(href) + '"' : "") + target + '>' +
+             '<span>' + esc(ui("link_" + (it.linkLabel || "view"))) + '</span>' + ARROW + '</a>';
+  var badge = tr(it.badge) ? '<span class="card-badge">' + esc(tr(it.badge)) + '</span>' : "";
+  return '<div class="card"><div class="card-thumb">' + img + ph + '</div>' +
+    '<div class="card-body">' + badge +
+    '<h3 class="card-title">' + esc(title) + '</h3>' +
+    '<p class="card-desc">' + esc(tr(it.desc)) + '</p>' +
+    '<div class="card-footer"><span class="card-meta">' + esc(tr(it.meta)) + '</span>' + link + '</div>' +
+    '</div></div>';
 }
 
-/* 決定初始語言：localStorage > 瀏覽器語言 > 繁中 */
+function renderGrid(gridId, countId, countKey, list, kind){
+  var items = visible(list);
+  document.getElementById(gridId).innerHTML = items.map(function(it){ return cardHTML(it, kind); }).join("");
+  document.getElementById(countId).textContent = ui(countKey, items.length);
+}
+
+function socialHTML(s){
+  var out = "";
+  if(s.email) out += '<a class="social-link" href="mailto:' + esc(s.email) + '"><div class="social-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg></div><span>Email</span></a>';
+  if(s.linkedin) out += '<a class="social-link" href="' + esc(s.linkedin) + '" target="_blank" rel="noopener"><div class="social-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zm2-6a2 2 0 110 4 2 2 0 010-4z"/></svg></div><span>LinkedIn</span></a>';
+  if(s.github) out += '<a class="social-link" href="' + esc(s.github) + '" target="_blank" rel="noopener"><div class="social-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div><span>GitHub</span></a>';
+  if(s.ithomeProfile) out += '<a class="social-link" href="' + esc(s.ithomeProfile) + '" target="_blank" rel="noopener"><div class="social-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span>' + esc(ui("social_ithome")) + '</span></a>';
+  return out;
+}
+
+function render(){
+  var s = SITE;
+  /* 固定 UI 文字 */
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var v = ui(el.getAttribute("data-i18n"));
+    if(v) el.textContent = v;
+  });
+  document.getElementById("logo").innerHTML = esc(s.logo || "D") + "<span>.</span>";
+  document.getElementById("logoSub").textContent = s.logoSub || "";
+  document.getElementById("socialLinks").innerHTML = socialHTML(s.social || {});
+
+  /* HERO */
+  var photo = document.getElementById("heroPhoto");
+  if(s.photo && photo.getAttribute("src") !== s.photo) photo.src = s.photo;
+  document.getElementById("heroTitle").textContent = tr(s.heroTitle);
+  document.getElementById("heroName").innerHTML = esc(s.nameMain) + " <em>" + esc(s.nameAccent) + "</em>";
+  document.getElementById("heroBio").textContent = tr(s.heroBio);
+  document.getElementById("heroTags").innerHTML = (s.tags || []).map(function(t){
+    return '<span class="tag">' + esc(tr(t.text)) + '</span>';
+  }).join("");
+
+  /* 證照 */
+  var certs = visible(CERTS);
+  document.getElementById("certBar").style.display = certs.length ? "" : "none";
+  document.getElementById("certBar").innerHTML = certs.map(function(c){
+    var inner = '<span class="cert-icon">' + esc(c.icon || "🏅") + '</span>' + esc(c.name) +
+                (c.period ? ' <span class="cert-issued">· ' + esc(c.period) + '</span>' : "");
+    return c.link
+      ? '<a class="cert-item" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + inner + '</a>'
+      : '<div class="cert-item">' + inner + '</div>';
+  }).join("");
+
+  /* 卡片區 */
+  renderGrid("projectsGrid", "projectsCount", "projects_count", PROJECTS, "project");
+  renderGrid("toolsGrid", "toolsCount", "tools_count", TOOLS, "tool");
+  renderGrid("travelGrid", "travelCount", "travel_count", TRAVEL, "travel");
+
+  /* 關於我 */
+  var tag = function(x){ return '<span class="skill-tag">' + esc(x) + '</span>'; };
+  document.getElementById("techSkills").innerHTML = (s.techSkills || []).map(tag).join("");
+  document.getElementById("multiSkills").innerHTML = (s.multiSkills || []).map(tag).join("");
+  var row = function(a, b){ return '<div class="exp-item"><div class="exp-role">' + esc(a) + '</div><div class="exp-place">' + esc(b) + '</div></div>'; };
+  document.getElementById("experience").innerHTML = (s.experience || []).map(function(e){ return row(tr(e.role), tr(e.place)); }).join("");
+  var edu = "";
+  if(certs.length){
+    edu += '<div class="exp-item">' + certs.map(function(c){
+      return '<div class="exp-role">' + esc(c.name) + '</div><div class="exp-place">' + esc(c.period) + '</div>';
+    }).join("") + '</div>';
+  }
+  edu += (s.education || []).map(function(e){ return row(tr(e.school), e.period); }).join("");
+  document.getElementById("education").innerHTML = edu;
+  document.getElementById("updates").innerHTML = (s.updates || []).map(function(u){ return row(tr(u.title), tr(u.meta)); }).join("");
+
+  /* Footer */
+  document.getElementById("footerText").textContent = tr(s.footer);
+  var so = s.social || {}, fl = [];
+  if(so.linkedin) fl.push('<a href="' + esc(so.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>');
+  if(so.github) fl.push('<a href="' + esc(so.github) + '" target="_blank" rel="noopener">GitHub</a>');
+  if(so.ithome) fl.push('<a href="' + esc(so.ithome) + '" target="_blank" rel="noopener">iThome</a>');
+  document.getElementById("footerLinks").innerHTML = fl.join("&ensp;·&ensp;");
+}
+
+function applyLang(lang){
+  LANG = LANGS.indexOf(lang) > -1 ? lang : "zh-TW";
+  document.documentElement.setAttribute("lang", LANG);
+  var sel = document.getElementById("langSelect");
+  if(sel) sel.value = LANG;
+  try{ localStorage.setItem("ducky_lang", LANG); }catch(e){}
+  render();
+}
+
 function detectLang(){
   var saved;
   try{ saved = localStorage.getItem("ducky_lang"); }catch(e){}
-  if(saved && I18N[saved]) return saved;
+  if(saved && LANGS.indexOf(saved) > -1) return saved;
   var n = (navigator.language || "zh-TW").toLowerCase();
   if(n.indexOf("zh") === 0){
     if(n.indexOf("cn") > -1 || n.indexOf("hans") > -1 || n.indexOf("sg") > -1) return "zh-CN";
@@ -1086,52 +578,45 @@ function detectLang(){
   return "zh-TW";
 }
 
-var langSel = document.getElementById("langSelect");
-if(langSel){
-  langSel.addEventListener("change", function(){ applyLang(this.value); });
+function load(name){
+  return fetch("data/" + name + ".json", {cache: "no-cache"}).then(function(r){
+    if(!r.ok) throw new Error(name + ".json " + r.status);
+    return r.json();
+  });
 }
-applyLang(detectLang());
 
-/* SSL iframe 動態縮放 */
-function scaleSSL(){
-  var frame = document.getElementById('ssl-frame');
-  if(!frame) return;
-  var thumb = frame.parentElement;
-  var s = thumb.clientWidth / 1280;
-  frame.style.setProperty('--s', s);
-  frame.style.transform = 'scale('+s+')';
-  frame.style.height = (thumb.clientHeight / s) + 'px';
-}
-scaleSSL();
-window.addEventListener('resize', scaleSSL);
-
-/* 手機漢堡選單開關 */
-var sidebar = document.getElementById('sidebar');
-var overlay = document.getElementById('sidebarOverlay');
-var menuBtn = document.getElementById('menuToggle');
-var closeBtn = document.getElementById('sidebarClose');
-function openMenu(){sidebar.classList.add('open');overlay.classList.add('show');}
-function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show');}
-if(menuBtn) menuBtn.addEventListener('click', openMenu);
-if(closeBtn) closeBtn.addEventListener('click', closeMenu);
-if(overlay) overlay.addEventListener('click', closeMenu);
-document.querySelectorAll('.nav-link').forEach(function(l){
-  l.addEventListener('click', closeMenu);
+Promise.all(["ui","site","projects","tools","travel","certs"].map(load)).then(function(r){
+  UI = r[0]; SITE = r[1]; PROJECTS = r[2]; TOOLS = r[3]; TRAVEL = r[4]; CERTS = r[5];
+  applyLang(detectLang());
+}).catch(function(err){
+  console.error(err);
+  document.getElementById("heroBio").textContent = "內容載入失敗，請稍後再試。";
 });
 
+document.getElementById("langSelect").addEventListener("change", function(){ applyLang(this.value); });
+
+/* 手機漢堡選單 */
+var sidebar = document.getElementById("sidebar");
+var overlay = document.getElementById("sidebarOverlay");
+function openMenu(){ sidebar.classList.add("open"); overlay.classList.add("show"); }
+function closeMenu(){ sidebar.classList.remove("open"); overlay.classList.remove("show"); }
+document.getElementById("menuToggle").addEventListener("click", openMenu);
+document.getElementById("sidebarClose").addEventListener("click", closeMenu);
+overlay.addEventListener("click", closeMenu);
+document.querySelectorAll(".nav-link").forEach(function(l){ l.addEventListener("click", closeMenu); });
+
 /* 滾動時更新側欄 active */
-var sections = ['home','projects','tools','travel','about'];
-var links = document.querySelectorAll('.nav-link');
+var links = document.querySelectorAll(".nav-link");
 var obs = new IntersectionObserver(function(entries){
   entries.forEach(function(e){
     if(e.isIntersecting){
-      links.forEach(function(l){l.classList.remove('active');});
-      var a = document.querySelector('.nav-link[href="#'+e.target.id+'"]');
-      if(a) a.classList.add('active');
+      links.forEach(function(l){ l.classList.remove("active"); });
+      var a = document.querySelector('.nav-link[href="#' + e.target.id + '"]');
+      if(a) a.classList.add("active");
     }
   });
-},{threshold:0.35});
-sections.forEach(function(id){
+}, {threshold: 0.35});
+["home","projects","tools","travel","about"].forEach(function(id){
   var el = document.getElementById(id);
   if(el) obs.observe(el);
 });
