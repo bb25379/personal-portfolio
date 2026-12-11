@@ -40,6 +40,8 @@ button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit;}
 .login-card summary{cursor:pointer;font-weight:500;color:var(--ink);}
 .login-card ol{padding-left:1.2rem;margin-top:.4rem;}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cfgbox{margin-bottom:1rem;font-size:13px;}
+.cfgbox summary{cursor:pointer;color:var(--ink3);user-select:none;}
 .err{color:var(--red);font-size:13px;margin-top:.6rem;min-height:1em;}
 
 /* fields */
@@ -173,12 +175,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);}
   <div class="login-card">
     <h1>🔐 網站後台</h1>
     <div class="sub">用 GitHub Token 連線，修改會直接存進你的 repo 並自動更新網站。</div>
-    <div class="row2">
-      <div class="fld"><label>GitHub 帳號</label><input type="text" id="cfgOwner" value="bb25379"></div>
-      <div class="fld"><label>Repo 名稱</label><input type="text" id="cfgRepo" value="personal-portfolio"></div>
-    </div>
-    <div class="fld"><label>分支</label><input type="text" id="cfgBranch" value="main"></div>
     <div class="fld"><label>GitHub Token</label><input type="password" id="cfgToken" placeholder="github_pat_..." autocomplete="off"></div>
+    <details class="cfgbox" id="cfgBox">
+      <summary>連線設定（第一次在這台裝置使用時要填）</summary>
+      <div class="row2" style="margin-top:.8rem;">
+        <div class="fld"><label>GitHub 帳號</label><input type="text" id="cfgOwner" autocomplete="off"></div>
+        <div class="fld"><label>Repo 名稱</label><input type="text" id="cfgRepo" autocomplete="off"></div>
+      </div>
+      <div class="fld"><label>分支</label><input type="text" id="cfgBranch" placeholder="main" autocomplete="off"></div>
+      <div class="hint" style="margin-top:-.4rem;">連線成功後會記在這台裝置，下次不用再填。</div>
+    </details>
     <label class="toggle" style="margin-bottom:1rem;"><input type="checkbox" id="cfgRemember" checked><span class="sw"></span><span>在這台裝置記住 Token</span></label>
     <div><button class="btn primary" id="loginBtn" style="width:100%;justify-content:center;">連線</button></div>
     <div class="err" id="loginErr"></div>
@@ -187,7 +193,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);}
       <ol>
         <li>打開 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → 建立 Fine-grained token</a></li>
         <li>Token name 隨便取，例如「portfolio-admin」；Expiration 建議選 90 天或 1 年</li>
-        <li>Repository access 選 <b>Only select repositories</b> → 只勾 <b>personal-portfolio</b></li>
+        <li>Repository access 選 <b>Only select repositories</b> → 只勾你網站的那個 repo</li>
         <li>Permissions → Repository permissions → <b>Contents</b> 設為 <b>Read and write</b>（其他都不用動）</li>
         <li>按 Generate token，把 <code>github_pat_</code> 開頭那串貼到上面</li>
       </ol>
@@ -834,25 +840,31 @@ function showApp(){
 function showLogin(msg){
   $("appView").classList.add("hidden");
   $("loginView").classList.remove("hidden");
-  if(CFG){ $("cfgOwner").value = CFG.owner; $("cfgRepo").value = CFG.repo; $("cfgBranch").value = CFG.branch; }
+  if(CFG){ $("cfgOwner").value = CFG.owner || ""; $("cfgRepo").value = CFG.repo || ""; $("cfgBranch").value = CFG.branch || ""; }
+  $("cfgBox").open = !(CFG && CFG.owner && CFG.repo);
   $("loginErr").textContent = msg || "";
 }
 function logout(){
-  try{ localStorage.removeItem(STORE_KEY); sessionStorage.removeItem(STORE_KEY); }catch(e){}
   CFG = CFG ? {owner:CFG.owner, repo:CFG.repo, branch:CFG.branch, token:""} : null;
+  try{
+    sessionStorage.removeItem(STORE_KEY);
+    if(CFG) localStorage.setItem(STORE_KEY, JSON.stringify(CFG)); else localStorage.removeItem(STORE_KEY);
+  }catch(e){}
   showLogin();
 }
 
 $("loginBtn").addEventListener("click", function(){
   var cfg = {owner:$("cfgOwner").value.trim(), repo:$("cfgRepo").value.trim(), branch:$("cfgBranch").value.trim() || "main", token:$("cfgToken").value.trim()};
-  if(!cfg.owner || !cfg.repo || !cfg.token){ $("loginErr").textContent = "帳號、Repo、Token 都要填"; return; }
+  if(!cfg.token){ $("loginErr").textContent = "請貼上 Token"; return; }
+  if(!cfg.owner || !cfg.repo){ $("cfgBox").open = true; $("loginErr").textContent = "請在「連線設定」填 GitHub 帳號和 Repo 名稱"; return; }
   $("loginBtn").disabled = true; $("loginErr").textContent = "";
   CFG = cfg;
   gh("").then(function(repo){
     if(repo.permissions && !repo.permissions.push) throw new Error("這把 Token 沒有寫入權限（Contents 要設 Read and write）");
     try{
       var s = JSON.stringify(cfg);
-      if($("cfgRemember").checked) localStorage.setItem(STORE_KEY, s); else sessionStorage.setItem(STORE_KEY, s);
+      if($("cfgRemember").checked) localStorage.setItem(STORE_KEY, s);
+      else { sessionStorage.setItem(STORE_KEY, s); localStorage.setItem(STORE_KEY, JSON.stringify({owner:cfg.owner, repo:cfg.repo, branch:cfg.branch, token:""})); }
     }catch(e){}
     $("cfgToken").value = "";
     showApp();
@@ -878,7 +890,10 @@ window.addEventListener("beforeunload", function(e){ if(changedFiles().length){ 
 
 (function init(){
   var saved = null;
-  try{ saved = JSON.parse(localStorage.getItem(STORE_KEY) || sessionStorage.getItem(STORE_KEY) || "null"); }catch(e){}
+  try{
+    var ss = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null"), ls = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    saved = (ss && ss.token) ? ss : ls;
+  }catch(e){}
   if(saved && saved.token){ CFG = saved; showApp(); } else { CFG = saved; showLogin(); }
 })();
 </script>
