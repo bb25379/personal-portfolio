@@ -1,19 +1,19 @@
 [
   {
-    "id": "aws-saa",
+    "id": "aws-sap",
     "visible": true,
     "icon": "🏅",
-    "name": "AWS Certified Solutions Architect",
+    "name": "AWS Certified Solutions Architect – Professional",
     "period": "2024-2027",
-    "link": ""
+    "link": "https://www.credly.com/badges/46557244-92ff-4a33-b994-0fc817cfc604"
   },
   {
     "id": "gcp-pca",
     "visible": true,
     "icon": "🏅",
-    "name": "Professional Cloud Architect Certification",
+    "name": "Google Cloud Certified - Professional Cloud Architect",
     "period": "2024-2027",
-    "link": ""
+    "link": "https://www.credly.com/badges/e855dd0f-c4b0-44fd-9597-af9d8cb3dfb4"
   },
   {
     "id": "cka",
@@ -21,7 +21,7 @@
     "icon": "🏅",
     "name": "CKA: Certified Kubernetes Administrator",
     "period": "2024-2026",
-    "link": ""
+    "link": "https://www.credly.com/badges/a8fac812-3f76-4ee1-9f56-50c79c64b534"
   },
   {
     "id": "aws-ans",
@@ -29,7 +29,7 @@
     "icon": "🏅",
     "name": "AWS Certified Advanced Networking – Specialty",
     "period": "2025-2028",
-    "link": ""
+    "link": "https://www.credly.com/badges/e20a9c25-15b2-4d8a-aa0a-3b977118cf0c"
   },
   {
     "id": "csm",
@@ -37,7 +37,7 @@
     "icon": "🏅",
     "name": "Certified ScrumMaster (CSM)",
     "period": "2025-2027",
-    "link": ""
+    "link": "https://app.badgecert.com/public/badges/qckebtkb"
   },
   {
     "id": "pmp",
@@ -45,6 +45,6 @@
     "icon": "🏅",
     "name": "Project Management Professional (PMP)",
     "period": "2026-2029",
-    "link": ""
+    "link": "https://www.credly.com/badges/01741c7c-2c7f-4ffc-8803-e538d40cbfb5/public_url"
   }
 ]
